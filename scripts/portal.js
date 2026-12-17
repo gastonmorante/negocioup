@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderClientAudit(clientData) {
     // Dynamic Meta
     dashWelcomeTitle.innerHTML = `Diagnóstico de <span class="neon-text-blue">${clientData.company_name}</span>`;
-    dashMetaText.textContent = `Sitio: ${clientData.website} | ID Cuenta Meta: ${clientData.meta_id || 'NUP-DEMO-2026'} | Correo: ${clientData.email || 'soporte@negocioup.com'}`;
+    dashMetaText.textContent = `Sitio: ${clientData.website} | ID Cuenta Meta: ${clientData.meta_id || 'NUP-DEMO-2026'} | Correo: ${clientData.email || 'info@negocioup.com.mx'}`;
 
     dashBookingBtn.href = clientData.booking_url || 'https://calendly.com/placeholder-demo';
 
@@ -587,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
 
       // Set WhatsApp support link with exact number and prefilled client site details
-      whatsappSupportBtn.href = `https://wa.me/529841134289?text=Hola%20NegocioUp%2C%20quiero%20conversar%20sobre%20el%20diagn%C3%B3stico%20de%20mi%20sitio%20${encodeURIComponent(clientData.website)}.%20Quiero%20ser%20el%20%231%20en%20Google%20Maps.`;
+      whatsappSupportBtn.href = `https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20conversar%20sobre%20el%20diagn%C3%B3stico%20de%20mi%20sitio%20${encodeURIComponent(clientData.website)}.%20Quiero%20ser%20el%20%231%20en%20Google%20Maps.`;
 
     } else {
       // In Progress / Pending state (e.g. TechFlow)
@@ -624,7 +624,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      whatsappSupportBtn.href = `https://wa.me/529841134289?text=Hola%20NegocioUp%2C%20quiero%20saber%20el%20estado%20de%20mi%20diagn%C3%B3stico%20de%20Google%20Maps%20para%20${encodeURIComponent(clientData.website)}.`;
+      whatsappSupportBtn.href = `https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20saber%20el%20estado%20de%20mi%20diagn%C3%B3stico%20de%20Google%20Maps%20para%20${encodeURIComponent(clientData.website)}.`;
     }
 
     // Render Stepper visual (3 Fases Roadmap stepper)

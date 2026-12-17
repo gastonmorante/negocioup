@@ -169,8 +169,25 @@ document.addEventListener('DOMContentLoaded', () => {
     return hashHex;
   };
 
+  // --- Send Lead to Server-Side Email Endpoint (/api/contact.php) ---
+  const sendLeadToServer = async (payload) => {
+    try {
+      const response = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      return await response.json().catch(() => ({ ok: response.ok }));
+    } catch (err) {
+      return { ok: false };
+    }
+  };
+
   // --- Send Lead to GoHighLevel CRM Webhook ---
   const sendLeadToGHL = async (name, email, website, metrics) => {
+    const detailsText = `Monthly spend: $${metrics.spend}, current ROAS: ${metrics.currentRoas.toFixed(2)}x, optimized ROAS: ${metrics.optimizedRoas.toFixed(2)}x, lost revenue: $${metrics.revenueLeak.toFixed(0)}/mo`;
     const payload = {
       source: 'Landing Page ROAS Calculator',
       action: 'Lead Form Submission',
@@ -178,8 +195,17 @@ document.addEventListener('DOMContentLoaded', () => {
       website: website,
       user_email: email,
       timestamp: new Date().toISOString(),
-      details: `Monthly spend: $${metrics.spend}, current ROAS: ${metrics.currentRoas.toFixed(2)}x, optimized ROAS: ${metrics.optimizedRoas.toFixed(2)}x, lost revenue: $${metrics.revenueLeak.toFixed(0)}/mo`
+      details: detailsText
     };
+
+    sendLeadToServer({
+      name: name,
+      email: email,
+      website: website,
+      service: 'Auditoría Digital GoogleUp',
+      source: 'Calculadora ROAS Home',
+      message: detailsText
+    });
 
     try {
       await fetch('https://services.leadconnectorhq.com/hooks/jeSO31fWdNwIyIqcEe8i/webhook-trigger/15fc0b4c-7cf1-4052-8f09-9efe010a71e0', {
@@ -372,12 +398,85 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, 5000);
 
+  // --- Direct Contact Form (/api/contact.php) ---
+  const contactForm = document.getElementById('contact_form');
+  if (contactForm) {
+    const contactSubmitBtn = document.getElementById('contact_submit_btn');
+    const contactStatus = document.getElementById('contact_form_status');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!contactStatus || !contactSubmitBtn) return;
+
+      const formData = new FormData(contactForm);
+      const payload = {
+        name: String(formData.get('name') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        phone: String(formData.get('phone') || '').trim(),
+        website: String(formData.get('website') || '').trim(),
+        service: String(formData.get('service') || 'Contacto General').trim(),
+        message: String(formData.get('message') || '').trim(),
+        company_fax: String(formData.get('company_fax') || '').trim(),
+        source: contactForm.getAttribute('data-source') || window.location.pathname
+      };
+
+      if (!payload.name || !payload.email) {
+        contactStatus.className = 'contact-form-status error';
+        contactStatus.textContent = 'Por favor ingresa tu nombre y un correo electrónico válido.';
+        return;
+      }
+
+      const originalBtnText = contactSubmitBtn.textContent;
+      contactSubmitBtn.disabled = true;
+      contactSubmitBtn.textContent = 'Enviando...';
+      contactStatus.className = 'contact-form-status';
+      contactStatus.textContent = '';
+
+      const result = await sendLeadToServer(payload);
+
+      if (result && result.ok) {
+        contactStatus.className = 'contact-form-status success';
+        contactStatus.textContent = result.message || '¡Mensaje enviado! Te responderemos a la brevedad.';
+        contactForm.reset();
+        window.dataLayer.push({
+          event: 'contact_form_submitted',
+          service: payload.service,
+          source: payload.source
+        });
+      } else {
+        contactStatus.className = 'contact-form-status error';
+        contactStatus.textContent = (result && result.message)
+          ? result.message
+          : 'No se pudo completar el envío por correo. Escríbenos por WhatsApp al +526626366303.';
+      }
+
+      contactSubmitBtn.disabled = false;
+      contactSubmitBtn.textContent = originalBtnText;
+    });
+  }
+
+  // --- Mobile Navigation Toggle ---
+  const mobileNavToggle = document.getElementById('mobile_nav_toggle');
+  const mobileNavDrawer = document.getElementById('mobile_nav_drawer');
+  if (mobileNavToggle && mobileNavDrawer) {
+    mobileNavToggle.addEventListener('click', () => {
+      const isOpen = mobileNavDrawer.classList.toggle('open');
+      mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNavDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNavDrawer.classList.remove('open');
+        mobileNavToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   const whatsappBtn = document.getElementById('whatsapp_btn');
   if (whatsappBtn) {
     whatsappBtn.addEventListener('click', () => {
       window.dataLayer.push({
         event: 'whatsapp_click',
-        recipient_number: '+529841134289',
+        recipient_number: '+526626366303',
         lead_type: 'GoogleUp Inquiry'
       });
       console.log('GTM Push: whatsapp_click');

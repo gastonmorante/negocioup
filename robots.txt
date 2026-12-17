@@ -2,9 +2,11 @@
 User-agent: *
 Allow: /
 
-# Evitar la indexación de auditorías privadas de clientes y datos internos
+# Evitar la indexación de auditorías privadas, endpoints y landings noindex
 Disallow: /assets/reports/
 Disallow: /data/
+Disallow: /api/
+Disallow: /activo-inmobiliario/
 
 # Mapa del sitio oficial
 Sitemap: https://www.negocioup.com.mx/sitemap.xml
