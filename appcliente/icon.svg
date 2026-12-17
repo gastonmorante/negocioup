@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#080C14" />
+    </linearGradient>
+    
+    <!-- Neon Glow Filters -->
+    <filter id="glowBlue" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#4285F4" flood-opacity="0.8" />
+    </filter>
+    <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#EA4335" flood-opacity="0.8" />
+    </filter>
+    <filter id="glowYellow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#FBBC05" flood-opacity="0.8" />
+    </filter>
+    <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#34A853" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- Base Rounded Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+
+  <!-- Logo Icon bars (Google Colors with Neon Glows) -->
+  <g transform="translate(106, 116)">
+    <!-- Bar 1: Green (Fase 3) -->
+    <rect x="0" y="160" width="56" height="120" rx="28" fill="#34A853" filter="url(#glowGreen)" />
+    <!-- Bar 2: Yellow (Fase 2) -->
+    <rect x="80" y="100" width="56" height="180" rx="28" fill="#FBBC05" filter="url(#glowYellow)" />
+    <!-- Bar 3: Blue (Fase 1) -->
+    <rect x="160" y="40" width="56" height="240" rx="28" fill="#4285F4" filter="url(#glowBlue)" />
+    <!-- Bar 4: Red (Fase 0) -->
+    <rect x="240" y="0" width="56" height="280" rx="28" fill="#EA4335" filter="url(#glowRed)" />
+  </g>
+
+  <!-- Accent Pulse Curve -->
+  <path d="M 50 256 Q 120 256 160 180 T 260 380 T 360 256 H 460" fill="none" stroke="#00F2FE" stroke-width="8" stroke-linecap="round" opacity="0.15" />
+</svg>

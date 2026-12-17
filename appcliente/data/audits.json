@@ -1,0 +1,20 @@
+{
+  "NUP-DEMO-2026": {
+    "client_name": "Marta Gómez",
+    "company_name": "EcoModa",
+    "website": "https://ecomoda.com",
+    "status": "Completada",
+    "email": "cliente@ecomoda.com",
+    "report_path": "checklist.html",
+    "booking_url": "https://calendly.com/placeholder-demo"
+  },
+  "NUP-PEND-8821": {
+    "client_name": "Alejandro Ramírez",
+    "company_name": "TechFlow",
+    "website": "https://techflow.com",
+    "status": "En proceso",
+    "email": "demo@techflow.com",
+    "report_path": "",
+    "booking_url": "https://calendly.com/placeholder-demo"
+  }
+}

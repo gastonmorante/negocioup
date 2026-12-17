@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NUP Pulse">
+  <meta name="description" content="NegocioUp Pulse — Command Center de Crecimiento Pyme en Tiempo Real.">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="theme-color" content="#080C14">
+  
+  <title>NegocioUp Pulse — Command Center Cliente</title>
+  
+  <!-- Manifest for PWA installation -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- CSS Linkage -->
+  <link rel="stylesheet" href="app.css?v=1.1">
+</head>
+<body>
+
+  <!-- Starfield & Glow Background Decorations -->
+  <div class="bg-decorations" aria-hidden="true"></div>
+
+  <!-- PWA LOGIN SCREEN OVERLAY -->
+  <section class="login-screen" id="login_screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="login-logo-word">Negocio<span>Up</span> Pulse</div>
+      </div>
+      <h1 class="login-title">Control de Crecimiento</h1>
+      <p class="login-subtitle">Ingresa tus credenciales autorizadas de NegocioUp para visualizar tus métricas locales en tiempo real.</p>
+      
+      <form id="login_form" class="login-form-group" novalidate>
+        <div class="login-field">
+          <label for="login_username">Usuario Asesor / Cliente</label>
+          <input type="text" id="login_username" class="login-input" placeholder="Ej: gastonmorante@gmail.com" autocomplete="username" value="gastonmorante@gmail.com" required>
+        </div>
+        <div class="login-field">
+          <label for="login_password">Contraseña de Seguridad</label>
+          <input type="password" id="login_password" class="login-input" placeholder="Nu2026" autocomplete="current-password" value="Nu2026" required>
+        </div>
+        
+        <button type="submit" class="login-btn">Acceder al Command Center</button>
+      </form>
+      
+      <div class="login-error-msg" id="login_error" role="alert"></div>
+      
+      <div class="login-creds-hint" aria-hidden="true">
+        🔑 Credenciales: gastonmorante@gmail.com o correo del cliente / Nu2026
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENT BANNER (LOGRO DESBLOQUEADO) -->
+  <div class="achievement-banner" id="achievement_banner" role="alert">
+    <div class="ach-badge" aria-hidden="true">🏆</div>
+    <div class="ach-info">
+      <h4>¡Logro Desbloqueado!</h4>
+      <p>Tu negocio local acaba de entrar en el Top 3 de Google Maps</p>
+    </div>
+    <button class="ach-close" id="btn_close_achievement" aria-label="Cerrar notificación">&times;</button>
+  </div>
+
+  <!-- MOBILE TOP BAR NAVIGATION -->
+  <div class="mobile-navbar">
+    <button class="burger-menu-btn" id="btn_menu_toggle" aria-label="Abrir menú de navegación">☰</button>
+    <div class="logo-text" style="font-size: 15px; margin-right: auto; margin-left: 10px;">Negocio<span>Up</span> Pulse</div>
+    
+    <!-- Client Selector Dropdown for mobile -->
+    <div class="top-selector-container">
+      <select id="client_selector_mobile" class="top-client-select" aria-label="Seleccionar cliente">
+        <option value="NUP-DEMO-2026" selected>EcoModa (Completada)</option>
+        <option value="NUP-PEND-8821">TechFlow (En proceso)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- APP LAYOUT -->
+  <div class="app-container">
+
+    <!-- SIDEBAR NAVIGATION MENU (White label - NegocioUp branded) -->
+    <aside class="app-sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-logo">
+          <div class="logo-icon" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="logo-text">Negocio<span>Up</span> Pulse</div>
+          <button class="burger-menu-btn" id="btn_menu_close" style="display: none; margin-left: auto;" aria-label="Cerrar menú">&times;</button>
+        </div>
+
+        <!-- Client Selector in Sidebar -->
+        <div class="sidebar-selector-card">
+          <label for="client_selector_sidebar" class="sidebar-label">Empresa:</label>
+          <select id="client_selector_sidebar" class="sidebar-client-select">
+            <option value="NUP-DEMO-2026" selected>EcoModa (Completada)</option>
+            <option value="NUP-PEND-8821">TechFlow (En proceso)</option>
+          </select>
+        </div>
+        
+        <nav class="sidebar-nav" id="sidebar_nav" aria-label="Navegación de la aplicación">
+          <a href="#" class="nav-item active" data-tab="dashboard">
+            <span class="nav-icon" aria-hidden="true">📊</span> Panel Principal
+          </a>
+          <a href="#" class="nav-item" data-tab="roadmap">
+            <span class="nav-icon" aria-hidden="true">🗺️</span> Roadmap de Fases
+          </a>
+          <a href="#" class="nav-item" data-tab="messages">
+            <span class="nav-icon" aria-hidden="true">💬</span> Mensajes Pyme
+          </a>
+          <a href="#" class="nav-item" data-tab="support">
+            <span class="nav-icon" aria-hidden="true">📞</span> Soporte VIP
+          </a>
+          <a href="#" class="nav-item" data-tab="admin" id="nav_admin_panel" style="display: none;">
+            <span class="nav-icon" aria-hidden="true">⚙️</span> Control de Clientes
+          </a>
+        </nav>
+      </div>
+
+      <!-- VIP support card -->
+      <div class="sidebar-vip-box">
+        <div class="vip-title">Soporte VIP Directo</div>
+        <p class="vip-desc">Habla directamente con tu asesor técnico para dudas o solicitar mejoras en tu embudo.</p>
+        <a href="https://wa.me/529841134289?text=Hola%20NegocioUp%2C%20necesito%20soporte%20VIP%20con%20el%20Command%20Center%20de%20mi%20negocio." 
+           target="_blank" 
+           class="btn-whatsapp"
+           id="vip-support-link">
+          💬 Contactar Asesor
+        </a>
+        <a href="#" id="btn_logout" style="display: block; font-size: 11px; color: var(--text-muted); margin-top: 14px; text-decoration: underline;">
+          Cerrar Sesión
+        </a>
+      </div>
+    </aside>
+
+    <!-- APP MAIN CONTENT CONTAINER -->
+    <main class="app-main">
+
+      <!-- VIEW 1: LOADING AUDIT STATE (TechFlow / En Proceso) -->
+      <section class="tab-view" id="view_loading" style="display: none;">
+        <div class="glass-card glowing-orange" style="text-align: center; padding: 4.5rem 2rem; border-color: rgba(251, 188, 5, 0.25);">
+          <div class="loader-spinner-container">
+            <div class="spinner-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <h3 class="loader-title">
+            Auditoría en Curso: <span id="loading_client_name" class="neon-text-yellow">TechFlow</span>
+          </h3>
+          <p class="loader-desc">
+            El motor analítico de NegocioUp está escaneando tu visibilidad local, optimización de fotos y cimientos de conversión.
+          </p>
+          
+          <div class="multicolor-progress-container">
+            <div class="multicolor-progress-bar">
+              <div class="multicolor-progress-fill" id="client_progress_fill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-details">
+              <span class="progress-percentage" id="client_progress_percent">0%</span>
+              <span class="progress-step-text" id="client_progress_step">Iniciando escaneo...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DASHBOARD VIEW (EcoModa / Completada) -->
+      <section class="tab-view active" id="view_dashboard">
+        
+        <!-- HEADER & INTERACTIVE COMPARATOR CONTROL -->
+        <header class="dashboard-header">
+          <div class="header-info">
+            <h2 id="dashboard_client_title">Command Center de EcoModa</h2>
+            <p id="dashboard_client_subtitle">Supervisa tu crecimiento local e indexación en tiempo real</p>
+            <div id="pulse_api_warning_note" style="display: none; margin-top: 8px; font-size: 11px; background: rgba(251, 188, 5, 0.08); border: 1px solid rgba(251, 188, 5, 0.2); padding: 6px 12px; border-radius: 6px; color: #fbbc05; font-weight: 600; align-items: center; gap: 6px; width: fit-content;">
+              ⚠️ Nota de desarrollo: Estas métricas son simuladas debido a: Error API status 429
+            </div>
+          </div>
+          
+          <!-- Antes vs Después Interactive Switch -->
+          <div class="toggle-switch-card">
+            <button class="toggle-btn" id="toggle_before">Antes</button>
+            <button class="toggle-btn active after" id="toggle_after">Después (30 días)</button>
+          </div>
+        </header>
+
+        <!-- ACTIVE CAPI LEAK ALERT WIDGET -->
+        <div class="glass-card glowing-red alert-card" id="capi_alert_card" style="grid-column: span 12; margin-bottom: 24px; display: none;">
+          <div class="alert-header">
+            <span class="alert-icon" aria-hidden="true">⚠️</span>
+            <h3 class="alert-title">Fuga de Dinero Detectada: Falta Meta CAPI (35% Pérdida de Leads)</h3>
+          </div>
+          <p class="alert-desc">
+            El pixel estándar no logra rastrear la atribución en celulares con iOS 14+ y navegadores con bloqueadores activos. Sin <strong>Meta Conversions API (CAPI)</strong>, estás perdiendo el rastreo del 35% de tus prospectos móviles. Se resolverá al activar la <strong>Fase 1: Tracción de Clientes</strong>.
+          </p>
+          <div class="alert-action-row">
+            <span class="alert-badge">Fuga Crítica Activa</span>
+            <button class="btn-primary-small" id="btn_solve_capi_shortcut">Fijar CAPI en Fase 1</button>
+          </div>
+        </div>
+
+        <!-- METRICS GRID LAYOUT -->
+        <div class="dashboard-grid">
+
+          <!-- CARD 1: Salud del Perfil Google (Google Maps status) -->
+          <section class="glass-card glowing-blue" style="grid-column: span 5;">
+            <h3 class="card-title">
+              <span aria-hidden="true">📍</span> Optimización de Perfil Google
+            </h3>
+            <div class="score-circle-container">
+              <div class="circular-progress">
+                <svg viewBox="0 0 100 100">
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4285F4" />
+                      <stop offset="100%" stop-color="#34A853" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="circle-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="circle-fill" id="score_circle" cx="50" cy="50" r="44"></circle>
+                </svg>
+                <div class="circle-text" id="score_percentage">95%</div>
+              </div>
+              <div class="score-info">
+                <h4 id="score_badge_text">Top 3 Optimizado</h4>
+                <p>Tu negocio cumple con los criterios de relevancia local de Google.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- CARD 2: Ranking Local Maps (Top 3 verifier list) -->
+          <section class="glass-card glowing-green" style="grid-column: span 7;">
+            <h3 class="card-title">
+              <span aria-hidden="true">🏆</span> Ranking Local Map Pack
+            </h3>
+            <div class="local-pack-list" id="local_pack_items">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </section>
+
+          <!-- CARD 3: Rendimiento Ecosistema Google Maps (Metric numbers & Line Chart) -->
+          <section class="glass-card glowing-blue" style="grid-column: span 12;">
+            <h3 class="card-title">
+              <span aria-hidden="true">📈</span> Tráfico &amp; Acciones de Clientes Google Maps
+            </h3>
+            
+            <div class="metric-row-layout">
+              <div class="mini-metric-card">
+                <div class="mini-metric-num after-color" id="metric_calls">0</div>
+                <div class="mini-metric-lbl">Llamadas Telefónicas</div>
+              </div>
+              <div class="mini-metric-card">
+                <div class="mini-metric-num after-color" id="metric_routes">0</div>
+                <div class="mini-metric-lbl">Solicitudes de Ruta</div>
+              </div>
+              <div class="mini-metric-card">
+                <div class="mini-metric-num after-color" id="metric_web">0</div>
+                <div class="mini-metric-lbl">Clics a Sitio Web</div>
+              </div>
+            </div>
+
+            <!-- SVG Vector Graph (Command Center style) -->
+            <div style="width: 100%; height: 200px; background: rgba(0,0,0,0.2); border-radius: var(--radius-md); padding: 20px 20px 10px; overflow: hidden; position: relative;">
+              <svg viewBox="0 0 600 130" width="100%" height="100%" preserveAspectRatio="none" style="overflow: visible;">
+                <defs>
+                  <linearGradient id="chartGlowGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.2"></stop>
+                    <stop offset="100%" stop-color="#00F2FE" stop-opacity="0"></stop>
+                  </linearGradient>
+                  <filter id="neonLineGlow">
+                    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.5"></feDropShadow>
+                  </filter>
+                </defs>
+                <!-- Chart Grid lines -->
+                <line class="chart-grid-line" x1="0" y1="30" x2="600" y2="30"></line>
+                <line class="chart-grid-line" x1="0" y1="75" x2="600" y2="75"></line>
+                <line class="chart-grid-line" x1="0" y1="120" x2="600" y2="120"></line>
+                
+                <!-- Interactive line path -->
+                <path id="svg_line_chart_path" 
+                      d="M 0 120 L 60 118 L 120 122 L 180 115 L 240 120 L 300 116 L 360 124 L 420 119 L 480 121 L 540 120 L 600 118" 
+                      fill="none" 
+                      stroke="#EA4335" 
+                      stroke-width="4" 
+                      class="svg-chart-path"
+                      style="filter: url(#neonLineGlow);"></path>
+              </svg>
+            </div>
+          </section>
+
+          <!-- NEW WIDGET: FUGAS SELLADAS CHECKLIST -->
+          <section class="glass-card glowing-green" id="fugas_selladas_card" style="grid-column: span 12;">
+            <h3 class="card-title">
+              <span aria-hidden="true">🛡️</span> Sellado de Fugas de Dinero (Cimientos Fase 0)
+            </h3>
+            
+            <div class="fugas-summary-bar">
+              <div class="fugas-progress-info">
+                <span class="fugas-progress-label">Progreso de Optimización:</span>
+                <span class="fugas-progress-count" id="fugas_count_text">3 de 6 (50%)</span>
+              </div>
+              <div class="fugas-progress-bar-container">
+                <div class="fugas-progress-bar-fill" id="fugas_progress_bar" style="width: 50%;"></div>
+              </div>
+              <div class="fugas-recovered-badge" id="fugas_recovered_money">
+                💵 Dinero Recuperado: <strong id="recovered_amount_text">$300 USD / mes</strong>
+              </div>
+            </div>
+
+            <div class="fugas-checklist-grid">
+              <!-- Item 1: NAP -->
+              <label class="fuga-checkbox-item completed">
+                <input type="checkbox" class="fuga-check" id="chk_fuga_nap" checked disabled>
+                <span class="fuga-checkbox-box"></span>
+                <div class="fuga-checkbox-label">
+                  <strong>Optimización de NAP (Google Maps)</strong>
+                  <span>Nombre, Dirección y Teléfono 100% homologados en Google.</span>
+                </div>
+              </label>
+
+              <!-- Item 2: Landing -->
+              <label class="fuga-checkbox-item completed">
+                <input type="checkbox" class="fuga-check" id="chk_fuga_landing" checked disabled>
+                <span class="fuga-checkbox-box"></span>
+                <div class="fuga-checkbox-label">
+                  <strong>Landing Page de Alta Velocidad</strong>
+                  <span>Velocidad de carga móvil optimizada a menos de 1.0 segundo.</span>
+                </div>
+              </label>
+
+              <!-- Item 3: WhatsApp -->
+              <label class="fuga-checkbox-item completed">
+                <input type="checkbox" class="fuga-check" id="chk_fuga_whatsapp" checked disabled>
+                <span class="fuga-checkbox-box"></span>
+                <div class="fuga-checkbox-label">
+                  <strong>Botón WhatsApp de Conversión</strong>
+                  <span>Canal directo de contacto optimizado para tráfico celular.</span>
+                </div>
+              </label>
+
+              <!-- Item 4: CAPI -->
+              <label class="fuga-checkbox-item" id="lbl_fuga_capi">
+                <input type="checkbox" class="fuga-check" id="chk_fuga_capi">
+                <span class="fuga-checkbox-box"></span>
+                <div class="fuga-checkbox-label">
+                  <strong>Meta Conversions API (CAPI)</strong>
+                  <span>Sellar el 35% de leads perdidos por bloqueo de cookies. (Fase 1)</span>
+                </div>
+              </label>
+
+              <!-- Item 5: Fotos -->
+              <label class="fuga-checkbox-item" id="lbl_fuga_photos">
+                <input type="checkbox" class="fuga-check" id="chk_fuga_photos">
+                <span class="fuga-checkbox-box"></span>
+                <div class="fuga-checkbox-label">
+                  <strong>Fotos Geolocalizadas GBP</strong>
+                  <span>Coordenadas GPS inyectadas en fotos de Google Maps.</span>
+                </div>
+              </label>
+
+              <!-- Item 6: Reviews -->
+              <label class="fuga-checkbox-item" id="lbl_fuga_reviews">
+                <input type="checkbox" class="fuga-check" id="chk_fuga_reviews">
+                <span class="fuga-checkbox-box"></span>
+                <div class="fuga-checkbox-label">
+                  <strong>Gestión Estratégica de Reseñas</strong>
+                  <span>Respuestas semánticas optimizadas con palabras clave locales.</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <!-- CARD 4: Locked Meta Ads (Fase 1 placeholder/upsell) -->
+          <section class="glass-card locked-card" style="grid-column: span 6; min-height: 240px;">
+            <h3 class="card-title" style="opacity: 0.15;">
+              <span aria-hidden="true">📱</span> Métricas Meta Ads (Fase 1)
+            </h3>
+            <div style="opacity: 0.1; display: flex; flex-direction: column; gap: 8px;">
+              <div style="height: 14px; background: #fff; width: 60%; border-radius: 4px;"></div>
+              <div style="height: 14px; background: #fff; width: 40%; border-radius: 4px;"></div>
+              <div style="height: 60px; background: #fff; border-radius: 8px; margin-top: 10px;"></div>
+            </div>
+            
+            <div class="locked-overlay">
+              <div class="locked-icon-box" aria-hidden="true">🔒</div>
+              <h4 class="locked-title">Métricas Meta Ads Bloqueadas</h4>
+              <p class="locked-desc">Esta sección se activará al iniciar tu siguiente etapa de crecimiento (Fase 1: Tracción de Clientes).</p>
+            </div>
+          </section>
+
+          <!-- CARD 5: Locked CRM & Automation (Fase 2 placeholder/upsell) -->
+          <section class="glass-card locked-card" style="grid-column: span 6; min-height: 240px;">
+            <h3 class="card-title" style="opacity: 0.15;">
+              <span aria-hidden="true">🤖</span> Asistente de Ventas 24/7 (Fase 2)
+            </h3>
+            <div style="opacity: 0.1; display: flex; flex-direction: column; gap: 8px;">
+              <div style="height: 14px; background: #fff; width: 50%; border-radius: 4px;"></div>
+              <div style="height: 14px; background: #fff; width: 30%; border-radius: 4px;"></div>
+              <div style="height: 60px; background: #fff; border-radius: 8px; margin-top: 10px;"></div>
+            </div>
+            
+            <div class="locked-overlay">
+              <div class="locked-icon-box" aria-hidden="true">🔒</div>
+              <h4 class="locked-title">Motor de Automatización Bloqueado</h4>
+              <p class="locked-desc">Bandeja de entrada única y respuestas automáticas WhatsApp/Meta. Se activará en tu Fase 2.</p>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+      <!-- VIEW 3: ROADMAP VIEW (Interactive Fases) -->
+      <section class="tab-view" id="view_roadmap" style="display: none;">
+        <div class="roadmap-header-card glass-card glowing-blue" style="margin-bottom: 28px;">
+          <h2>Mapa de Transformación Digital</h2>
+          <p>Supervisa el despliegue de tu infraestructura comercial en 3 fases secuenciales.</p>
+        </div>
+        
+        <div class="roadmap-phases-grid">
+          <!-- Fase 0: Google Maps Local Pack (Active) -->
+          <div class="roadmap-phase-card completed">
+            <div class="phase-badge active">Fase 0 — ACTIVA</div>
+            <div class="phase-content">
+              <h3 class="phase-title">Cimientos Locales & Google Pyme-Dominance</h3>
+              <p class="phase-description">Optimización técnica del perfil de Google Maps, SEO local, fotos geolocalizadas y landing page de alta velocidad para captar el tráfico frío de tu zona.</p>
+              <div class="phase-stats">
+                <span class="stat-tag">Score GBP: 95%</span>
+                <span class="stat-tag">Visitas: +250%</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Fase 1: Tracción Celular (Meta Ads & CAPI) (Locked with vertical sweep) -->
+          <div class="roadmap-phase-card locked">
+            <div class="security-scan-sweep" aria-hidden="true"></div>
+            <div class="phase-badge locked">Fase 1 — SCANNING SEGURIDAD</div>
+            <div class="phase-content">
+              <h3 class="phase-title">Tracción Móvil con Meta Ads & CAPI</h3>
+              <p class="phase-description">Captura masiva de prospectos calificados en Facebook e Instagram. Implementación del Conversions API (CAPI) en servidor para anular el bloqueo de iOS y recuperar el 35% de leads perdidos.</p>
+              <div class="phase-lock-msg">
+                <span class="lock-icon" aria-hidden="true">🔒</span> Esperando cimientos: Completa Fotos y Reseñas en Fase 0
+              </div>
+            </div>
+          </div>
+          
+          <!-- Fase 2: Automatización & Cierre (Locked with vertical sweep) -->
+          <div class="roadmap-phase-card locked">
+            <div class="security-scan-sweep" aria-hidden="true"></div>
+            <div class="phase-badge locked">Fase 2 — SCANNING SEGURIDAD</div>
+            <div class="phase-content">
+              <h3 class="phase-title">Asistente de Ventas 24/7 & Automatización</h3>
+              <p class="phase-description">Integración del Sistema Operativo de Negocios NegocioUp. Centraliza WhatsApp, Google Maps, Facebook e Instagram. Asistente IA para agendamiento automático de citas en tiempo real.</p>
+              <div class="phase-lock-msg">
+                <span class="lock-icon" aria-hidden="true">🔒</span> Bloqueado: Requiere tracción de prospectos de Fase 1
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MESSAGES VIEW (White-label chat preview) -->
+      <section class="tab-view" id="view_messages" style="display: none;">
+        <div class="messages-container glass-card glowing-purple">
+          <div class="messages-sidebar">
+            <div class="msg-sidebar-header">
+              <h4>Bandejas</h4>
+            </div>
+            <div class="msg-channel-list">
+              <div class="channel-item active">
+                <span class="channel-icon" aria-hidden="true">📍</span>
+                <div class="channel-info">
+                  <span class="channel-name">Google Maps Chat</span>
+                  <span class="channel-status">✔ Conectado</span>
+                </div>
+              </div>
+              <div class="channel-item disabled">
+                <span class="channel-icon" aria-hidden="true">🟢</span>
+                <div class="channel-info">
+                  <span class="channel-name">WhatsApp Business</span>
+                  <span class="channel-status">Requiere Fase 2</span>
+                </div>
+              </div>
+              <div class="channel-item disabled">
+                <span class="channel-icon" aria-hidden="true">📸</span>
+                <div class="channel-info">
+                  <span class="channel-name">Instagram DM</span>
+                  <span class="channel-status">Requiere Fase 2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="messages-chat-area">
+            <div class="chat-header">
+              <div class="chat-header-user">
+                <div class="user-avatar" aria-hidden="true">💬</div>
+                <div>
+                  <div class="chat-user-name">Cliente Local (Google Maps)</div>
+                  <div class="chat-user-status">En línea hace 2 min</div>
+                </div>
+              </div>
+              <span class="chat-tag">Fase 0 Activa</span>
+            </div>
+            
+            <div class="chat-body" id="chat_body">
+              <div class="chat-message incoming">
+                <div class="msg-bubble">
+                  Hola, vi su negocio en Google Maps y me interesa cotizar. ¿Tienen disponibilidad mañana por la tarde?
+                </div>
+                <span class="msg-time">14:32</span>
+              </div>
+              
+              <div class="chat-message outgoing">
+                <div class="msg-bubble">
+                  ¡Hola! Claro que sí. Tenemos espacios libres de 4:00 PM a 6:30 PM. ¿Te gustaría agendar una llamada rápida para confirmar?
+                </div>
+                <span class="msg-time">14:33</span>
+              </div>
+              
+              <div class="chat-message incoming">
+                <div class="msg-bubble">
+                  Sí, por favor. El espacio de las 4:30 PM me queda excelente.
+                </div>
+                <span class="msg-time">14:35</span>
+              </div>
+              
+              <!-- Locked overlay indicating Phase 2 expansion -->
+              <div class="chat-locked-overlay" id="chat_locked_overlay">
+                <span class="lock-icon" style="font-size: 30px; margin-bottom: 12px;" aria-hidden="true">🔒</span>
+                <h4>Motor de Automatización Desconectado</h4>
+                <p>La Fase 2 activa el asistente IA de NegocioUp para unificar todas tus bandejas (WhatsApp, Maps, Instagram) y cerrar citas de forma 100% automática.</p>
+                <button class="btn-primary-small" id="btn_unlock_automation_chat">Solicitar Activación de Fase 2</button>
+              </div>
+            </div>
+            
+            <!-- Chat Footer (Input bar) -->
+            <div class="chat-footer" id="chat_footer" style="display: none; border-top: 1px solid rgba(255,255,255,0.06); padding: 12px 16px; background: rgba(0,0,0,0.15); border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;">
+              <form id="chat_form" style="display: flex; gap: 10px; align-items: center; width: 100%;" novalidate>
+                <input type="text" id="chat_input" placeholder="Escribe un mensaje al agente de IA..." style="flex-grow: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 9999px; padding: 10px 16px; color: #fff; font-size: 13px; outline: none; transition: border-color 0.3s;">
+                <button type="submit" class="btn-primary-small" style="padding: 10px 20px; border-radius: 9999px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; background: linear-gradient(135deg, var(--neon-purple) 0%, var(--neon-blue) 100%); color: white; box-shadow: 0 0 10px rgba(161, 66, 244, 0.2);">
+                  <span>Enviar</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SUPPORT VIEW (Direct WhatsApp Link) -->
+      <section class="tab-view" id="view_support" style="display: none;">
+        <div class="support-layout">
+          <div class="glass-card support-card-item glowing-blue">
+            <div class="support-icon" aria-hidden="true">📞</div>
+            <h3>Soporte VIP Directo</h3>
+            <p>Habla directamente con tu especialista técnico asignado para dudas sobre tus cimientos locales o solicitar ajustes.</p>
+            <a href="https://wa.me/529841134289?text=Hola%20NegocioUp%2C%20necesito%20soporte%20VIP%20con%20el%20Command%20Center%20de%20mi%20negocio." 
+               target="_blank" 
+               class="btn-whatsapp" 
+               id="whatsapp_support_btn_page">
+               💬 Contactar por WhatsApp
+            </a>
+            <div style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 10px;">
+              Respuesta promedio: &lt; 15 minutos | Lunes a Viernes
+            </div>
+          </div>
+          
+          <div class="glass-card support-card-item glowing-green">
+            <div class="support-icon" aria-hidden="true">💡</div>
+            <h3>Base de Crecimiento</h3>
+            <div class="faq-accordion">
+              <details class="faq-item" open>
+                <summary class="faq-question">¿Qué es el CAPI y por qué es una fuga de dinero?</summary>
+                <div class="faq-answer">
+                  El Conversions API (CAPI) conecta el servidor de tu web directamente con Meta. Esto salta los bloqueadores de cookies de celulares (iOS/Safari) para recuperar el 35% de atribución en tus métricas.
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-question">¿Cómo se actualiza este Command Center?</summary>
+                <div class="faq-answer">
+                  NegocioUp Pulse se sincroniza directamente con el Auditor Analítico de tu asesor. Cualquier cambio o cimiento sellado se reflejará aquí automáticamente.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: ADMIN CONTROL PANEL (Only visible to gastonmorante@gmail.com) -->
+      <section class="tab-view" id="view_admin" style="display: none;">
+        <div class="glass-card glowing-blue" style="margin-bottom: 28px;">
+          <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">⚙️ Consola de Alta de Clientes</h2>
+          <p style="color: var(--text-muted); font-size: 14px;">Genera las credenciales y estructura de datos para que tus clientes accedan a su propio análisis real en la app Pulse.</p>
+        </div>
+        
+        <div class="dashboard-grid">
+          <!-- Form to generate JSON -->
+          <div class="glass-card glowing-green" style="grid-column: span 7;">
+            <h3 class="card-title">🆕 Generador de Fichas de Cliente</h3>
+            <form id="admin_client_form" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="login-field" style="margin-bottom: 0;">
+                  <label for="admin_client_name" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">Nombre de Contacto</label>
+                  <input type="text" id="admin_client_name" class="login-input" placeholder="Ej: Marta Gómez" required style="padding: 10px; font-size: 13px;">
+                </div>
+                <div class="login-field" style="margin-bottom: 0;">
+                  <label for="admin_company_name" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">Nombre de la Empresa</label>
+                  <input type="text" id="admin_company_name" class="login-input" placeholder="Ej: EcoModa" required style="padding: 10px; font-size: 13px;">
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="login-field" style="margin-bottom: 0;">
+                  <label for="admin_email" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">Correo de Acceso del Cliente</label>
+                  <input type="email" id="admin_email" class="login-input" placeholder="Ej: cliente@ecomoda.com" required style="padding: 10px; font-size: 13px;">
+                </div>
+                <div class="login-field" style="margin-bottom: 0;">
+                  <label for="admin_website" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">Sitio Web / Enlace GBP</label>
+                  <input type="url" id="admin_website" class="login-input" placeholder="Ej: https://ecomoda.com" required style="padding: 10px; font-size: 13px;">
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="login-field" style="margin-bottom: 0;">
+                  <label for="admin_status" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">Estatus Inicial</label>
+                  <select id="admin_status" class="login-input" style="padding: 10px; font-size: 13px; background-color: var(--bg-deep-space); color: var(--text-primary); border: 1px solid rgba(255, 255, 255, 0.08);">
+                    <option value="Completada">Completada (Acceso total al Dashboard)</option>
+                    <option value="En proceso">En proceso (Pantalla de Escaneo/Carga)</option>
+                  </select>
+                </div>
+                <div class="login-field" style="margin-bottom: 0;">
+                  <label for="admin_client_id" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">ID de Cliente (Clave única)</label>
+                  <input type="text" id="admin_client_id" class="login-input" placeholder="Ej: NUP-ECO-2026" required style="padding: 10px; font-size: 13px;">
+                </div>
+              </div>
+              <button type="submit" class="login-btn" style="margin-top: 10px; padding: 12px; font-size: 13px; font-weight: bold;">Generar Estructura JSON</button>
+            </form>
+          </div>
+          
+          <!-- Instructions & Output -->
+          <div class="glass-card glowing-blue" style="grid-column: span 5; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 class="card-title">📋 Código JSON Generado</h3>
+              <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 12px;">Copia este fragmento y pégalo dentro del archivo <code>public/appcliente/data/audits.json</code> para guardarlo de manera permanente.</p>
+              <textarea id="admin_json_output" readonly style="width: 100%; height: 160px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); color: var(--text-primary); font-family: monospace; font-size: 11px; padding: 10px; resize: none; outline: none;"></textarea>
+            </div>
+            <button id="btn_copy_admin_json" class="btn-primary-small" style="margin-top: 14px; width: 100%; text-align: center; display: block; border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.05); color: #fff; cursor: pointer; font-size: 12px; font-weight: bold;">Copiar al Portapapeles</button>
+          </div>
+          
+          <div class="glass-card glowing-purple" style="grid-column: span 12;">
+            <h3 class="card-title">📖 Guía de Registro Paso a Paso</h3>
+            <ol style="margin-top: 10px; padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+              <li>Usa el formulario de arriba para ingresar los datos del cliente.</li>
+              <li>Haz clic en <strong>Generar Estructura JSON</strong> para ver el código generado.</li>
+              <li>Abre el archivo <code>public/appcliente/data/audits.json</code> en tu servidor o editor local.</li>
+              <li>Pega el código generado al inicio del archivo (después de la primera llave de apertura <code>{</code>), asegurándote de añadir una coma al final del fragmento para separar los clientes.</li>
+              <li>Guarda el archivo y sube la carpeta compilada de la Landing a tu servidor Hostinger. ¡Tu cliente ya podrá entrar usando su correo y la contraseña unificada <strong>Nu2026</strong>!</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR (Mobile view) -->
+  <nav class="bottom-nav" id="bottom_nav" aria-label="Navegación inferior">
+    <a href="#" class="bottom-nav-item active" data-tab="dashboard">
+      <span class="bottom-nav-icon" aria-hidden="true">📊</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-tab="roadmap">
+      <span class="bottom-nav-icon" aria-hidden="true">🗺️</span>
+      <span>Roadmap</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-tab="messages">
+      <span class="bottom-nav-icon" aria-hidden="true">💬</span>
+      <span>Mensajes</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-tab="support">
+      <span class="bottom-nav-icon" aria-hidden="true">📞</span>
+      <span>Soporte</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-tab="admin" id="bottom_nav_admin" style="display: none;">
+      <span class="bottom-nav-icon" aria-hidden="true">⚙️</span>
+      <span>Admin</span>
+    </a>
+  </nav>
+
+  <!-- JavaScript Linkage -->
+  <script src="app-pulse.js?v=1.1"></script>
+</body>
+</html>
