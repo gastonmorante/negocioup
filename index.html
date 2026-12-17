@@ -34,6 +34,8 @@
     }
 
     // Inicializar la librería de Google formalmente
+    gtag('set', 'url_passthrough', true);
+    gtag('set', 'ads_data_redaction', true);
     gtag('js', new Date());
   </script>
 
@@ -50,10 +52,14 @@
   <meta name="description" content="Agencia de marketing digital, diseño web, SEO local en Google Maps, video y CRM con IA en Playa del Carmen y Riviera Maya. Solicita tu auditoría gratis.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.negocioup.com.mx/">
+  <link rel="alternate" hreflang="es-MX" href="https://www.negocioup.com.mx/">
+  <meta name="theme-color" content="#0b0f19">
   <meta name="geo.region" content="MX-ROO">
   <meta name="geo.placename" content="Playa del Carmen, Quintana Roo, México">
 
-  <!-- Favicon: SVG Data URI representing the brand logo's bar chart -->
+  <!-- Favicon & PWA Manifest -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 40'><rect x='5' y='22' width='6' height='12' rx='1.5' fill='%2334A853'/><rect x='15' y='16' width='6' height='18' rx='1.5' fill='%23FBBC05'/><rect x='25' y='10' width='6' height='24' rx='1.5' fill='%234285F4'/><rect x='35' y='4' width='6' height='30' rx='1.5' fill='%23EA4335'/></svg>">
 
   <!-- Open Graph / Twitter -->
@@ -63,18 +69,21 @@
   <meta property="og:url" content="https://www.negocioup.com.mx/">
   <meta property="og:title" content="Marketing Digital y Diseño Web Playa del Carmen | NegocioUp">
   <meta property="og:description" content="Agencia de marketing digital, diseño web, SEO local en Google Maps, video y CRM con IA en Playa del Carmen y Riviera Maya. Solicita tu auditoría gratis.">
-  <meta property="og:image" content="https://www.negocioup.com.mx/assets/dashboard_hero.png">
+  <meta property="og:image" content="https://www.negocioup.com.mx/assets/og-negocioup.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Marketing Digital y Diseño Web Playa del Carmen | NegocioUp">
   <meta name="twitter:description" content="Agencia de marketing digital, diseño web, SEO local en Google Maps, video y CRM con IA en Playa del Carmen y Riviera Maya. Solicita tu auditoría gratis.">
-  <meta name="twitter:image" content="https://www.negocioup.com.mx/assets/dashboard_hero.png">
+  <meta name="twitter:image" content="https://www.negocioup.com.mx/assets/og-negocioup.png">
 
   <title>Marketing Digital y Diseño Web Playa del Carmen | NegocioUp</title>
 
-  <!-- Web Fonts -->
+  <!-- Web Fonts & LCP Preload -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/dashboard_hero.webp" type="image/webp" fetchpriority="high">
 
   <!-- Critical Path CSS for instant LCP < 1.0s -->
   <style>
@@ -88,7 +97,7 @@
       --brand-border: rgba(255, 255, 255, 0.08);
       --bg-color: hsl(222, 47%, 4%);         /* Deep slate-950 */
       --font-sans: 'Inter', sans-serif;
-      --font-display: 'Outfit', 'Plus Jakarta Sans', var(--font-sans);
+      --font-display: 'Outfit', var(--font-sans);
     }
     html, body {
       margin: 0;
@@ -262,9 +271,9 @@
   </style>
 
   <!-- Load Global CSS -->
-  <link rel="stylesheet" href="styles/main.css?v=1.2">
+  <link rel="stylesheet" href="/styles/main.min.css?v=2.0">
 
-  <!-- Datos Estructurados JSON-LD (Schema.org) para SEO Local -->
+  <!-- Datos Estructurados JSON-LD (Schema.org) para SEO Local y Local Pack -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -282,7 +291,7 @@
           "width": 1195,
           "height": 327
         },
-        "image": "https://www.negocioup.com.mx/assets/dashboard_hero.png",
+        "image": "https://www.negocioup.com.mx/assets/og-negocioup.png",
         "telephone": "+526626366303",
         "email": "info@negocioup.com.mx",
         "hasMap": "https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7",
@@ -300,6 +309,14 @@
           { "@type": "City", "name": "Cancún" },
           { "@type": "Place", "name": "Riviera Maya, Quintana Roo" }
         ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+526626366303",
+          "email": "info@negocioup.com.mx",
+          "contactType": "customer service",
+          "areaServed": "MX",
+          "availableLanguage": ["es"]
+        },
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -314,6 +331,16 @@
             "closes": "14:00"
           }
         ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios Digitales NegocioUp en Playa del Carmen y Riviera Maya",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño y Desarrollo Web en Playa del Carmen", "url": "https://www.negocioup.com.mx/diseno-web-playa-del-carmen/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO Local y Google Maps en Playa del Carmen", "url": "https://www.negocioup.com.mx/seo-local-playa-del-carmen/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Producción Audiovisual en la Riviera Maya", "url": "https://www.negocioup.com.mx/produccion-audiovisual-riviera-maya/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automatización con IA y GoHighLevel CRM", "url": "https://www.negocioup.com.mx/automatizacion-ia-crm/" } }
+          ]
+        },
         "sameAs": [
           "https://www.facebook.com/negocioup.com.mx",
           "https://www.instagram.com/negocioup.com.mx"
@@ -328,12 +355,22 @@
         "publisher": {
           "@id": "https://www.negocioup.com.mx/#localbusiness"
         }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.negocioup.com.mx/#webpage",
+        "url": "https://www.negocioup.com.mx/",
+        "name": "Marketing Digital y Diseño Web Playa del Carmen | NegocioUp",
+        "inLanguage": "es-MX",
+        "isPartOf": { "@id": "https://www.negocioup.com.mx/#website" },
+        "about": { "@id": "https://www.negocioup.com.mx/#localbusiness" }
       }
     ]
   }
   </script>
 </head>
 <body class="portal-theme">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFLB2MVL"
@@ -354,15 +391,29 @@
           </svg>
         </a>
         <nav class="nav-links" aria-label="Navegación principal">
-          <a href="/diseno-web-playa-del-carmen/" class="nav-link">Diseño Web</a>
-          <a href="/seo-local-playa-del-carmen/" class="nav-link">SEO Local</a>
-          <a href="/produccion-audiovisual-riviera-maya/" class="nav-link">Audiovisual</a>
-          <a href="/automatizacion-ia-crm/" class="nav-link">IA &amp; CRM</a>
-          <a href="#contacto" class="nav-link">Contacto</a>
+          <a href="/" class="nav-link active">Inicio</a>
+          <div class="nav-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" id="nav_services_toggle" aria-expanded="false" aria-haspopup="true">
+              Servicios
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="/servicios/" role="menuitem">Todos los Servicios</a>
+              <div class="nav-dropdown-divider"></div>
+              <a href="/diseno-web-playa-del-carmen/" role="menuitem">Diseño Web en Playa del Carmen</a>
+              <a href="/seo-local-playa-del-carmen/" role="menuitem">SEO Local y Google Maps</a>
+              <a href="/produccion-audiovisual-riviera-maya/" role="menuitem">Producción Audiovisual Riviera Maya</a>
+              <a href="/automatizacion-ia-crm/" role="menuitem">Automatización con IA y CRM</a>
+            </div>
+          </div>
+          <a href="/nosotros/" class="nav-link">Nosotros</a>
+          <a href="/zonas-de-cobertura-riviera-maya/" class="nav-link">Cobertura</a>
+          <a href="/recursos/" class="nav-link">Recursos</a>
+          <a href="/contacto/" class="nav-link">Contacto</a>
         </nav>
       </div>
       <div class="header-actions">
-        <a href="portal.html" class="btn btn-secondary-neon" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; border-width: 2px;" id="header_portal_btn">
+        <a href="/portal.html" class="btn btn-secondary-neon" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; border-width: 2px;" id="header_portal_btn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           Acceso Clientes
         </a>
@@ -372,15 +423,20 @@
       </div>
     </div>
     <nav class="mobile-nav-drawer" id="mobile_nav_drawer" aria-label="Menú móvil">
+      <a href="/" class="active">Inicio</a>
+      <a href="/servicios/">Todos los Servicios</a>
       <a href="/diseno-web-playa-del-carmen/">Diseño Web en Playa del Carmen</a>
       <a href="/seo-local-playa-del-carmen/">SEO Local y Google Maps</a>
       <a href="/produccion-audiovisual-riviera-maya/">Producción Audiovisual Riviera Maya</a>
       <a href="/automatizacion-ia-crm/">Automatización con IA y CRM</a>
-      <a href="#contacto">Contacto y Ubicación</a>
+      <a href="/nosotros/">Nosotros</a>
+      <a href="/zonas-de-cobertura-riviera-maya/">Cobertura Riviera Maya</a>
+      <a href="/recursos/">Recursos Locales</a>
+      <a href="/contacto/">Contacto y Ubicación</a>
     </nav>
   </header>
  
-  <main>
+  <main id="main-content">
     <!-- Hero Section (Fase 0) -->
     <section class="hero-section" id="hero">
       <div class="container hero-grid">
@@ -390,20 +446,19 @@
             <span>Playa del Carmen &amp; Riviera Maya · Google Maps &amp; Conversión</span>
           </div>
           <h1 class="hero-title" id="hero_main_title">
-            Marketing Digital, Diseño Web y SEO Local en Playa del Carmen con <img src="assets/GoogleUp.png" alt="Logo de GoogleUp by NegocioUp" width="140" height="38" decoding="async" style="height: 1.05em; width: auto; object-fit: contain; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;">.
+            Marketing Digital, Diseño Web y SEO Local en Playa del Carmen con <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="Logo de GoogleUp by NegocioUp" width="140" height="38" decoding="async" style="height: 1.05em; width: auto; object-fit: contain; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;"></picture>.
           </h1>
           <p class="hero-subtitle" id="hero_subtitle_text">
-            No puedes automatizar un negocio sin cimientos: configuramos tu presencia en Google Maps, diseño web de alta conversión, contenido audiovisual y automatización en Playa del Carmen y la Riviera Maya.
+            No puedes automatizar un negocio sin cimientos: configuramos tu presencia en Google Maps (Local Pack), diseño web de alta conversión, contenido audiovisual y automatización en Playa del Carmen y la Riviera Maya.
           </p>
           <div class="hero-ctas">
             <a href="#calculadora" class="btn btn-primary" id="hero_primary_cta" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.75rem 2rem; flex-wrap: nowrap; min-height: 52px; line-height: 1;">
               <span style="font-weight: 700; font-size: 0.95rem;">Obtener mi Auditoría Gratis con</span>
-              <img src="assets/GoogleUp.png" alt="GoogleUp auditoría digital gratuita" width="117" height="32" decoding="async" style="height: 32px; width: auto; object-fit: contain; vertical-align: middle; filter: drop-shadow(0px 1px 3px rgba(0,0,0,0.3));">
+              <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp auditoría digital gratuita" width="117" height="32" decoding="async" style="height: 32px; width: auto; object-fit: contain; vertical-align: middle; filter: drop-shadow(0px 1px 3px rgba(0,0,0,0.3));"></picture>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-left: 0.25rem;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <a href="portal.html" class="btn btn-secondary-neon" id="hero_secondary_cta">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Acceso Clientes
+            <a href="/seo-local-playa-del-carmen/" class="btn btn-secondary-neon" id="hero_secondary_cta">
+              Prioridad Local Pack
             </a>
           </div>
         </div>
@@ -411,23 +466,26 @@
         <!-- Hero Graphic (LCP) - Dual Tab Interactive Chatbot & Dashboard Preview -->
         <div class="hero-visual" style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
           <!-- Tabs Selector -->
-          <div style="display: flex; gap: 0.5rem; background: rgba(255, 255, 255, 0.05); padding: 0.25rem; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.08); width: fit-content; margin-left: auto; margin-right: auto; z-index: 10;">
-            <button id="hero_tab_dashboard" style="padding: 0.45rem 1.1rem; border-radius: 9999px; border: none; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: white; background: var(--brand-blue); transition: all 0.3s;">
+          <div role="tablist" aria-label="Vista previa interactiva" style="display: flex; gap: 0.5rem; background: rgba(255, 255, 255, 0.05); padding: 0.25rem; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.08); width: fit-content; margin-left: auto; margin-right: auto; z-index: 10;">
+            <button type="button" role="tab" aria-selected="true" id="hero_tab_dashboard" style="padding: 0.45rem 1.1rem; border-radius: 9999px; border: none; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: white; background: var(--brand-blue); transition: all 0.3s;">
               📊 Dashboard Local Pack
             </button>
-            <button id="hero_tab_chatbot" style="padding: 0.45rem 1.1rem; border-radius: 9999px; border: none; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--brand-text-muted); background: transparent; transition: all 0.3s;">
+            <button type="button" role="tab" aria-selected="false" id="hero_tab_chatbot" style="padding: 0.45rem 1.1rem; border-radius: 9999px; border: none; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--brand-text-muted); background: transparent; transition: all 0.3s;">
               🤖 Probar Agente IA de Ventas (Demo Live)
             </button>
           </div>
           
           <!-- Tab 1 Content: Hero Image -->
           <div class="hero-image-wrapper" id="hero_dashboard_view" style="display: block; width: 100%;">
-            <img src="assets/dashboard_hero.png" 
-                 alt="Tablero de métricas SEO local y conversiones de NegocioUp en Playa del Carmen" 
-                 width="1024" 
-                 height="1024" 
-                 fetchpriority="high"
-                 id="hero_lcp_image">
+            <picture>
+              <source srcset="/assets/dashboard_hero-540.webp 540w, /assets/dashboard_hero.webp 800w" sizes="(max-width: 640px) 92vw, 540px" type="image/webp">
+              <img src="/assets/dashboard_hero.png" 
+                   alt="Tablero de métricas SEO local y conversiones de NegocioUp en Playa del Carmen" 
+                   width="800" 
+                   height="800" 
+                   fetchpriority="high"
+                   id="hero_lcp_image">
+            </picture>
           </div>
           
           <!-- Tab 2 Content: Live Chat Simulator -->
@@ -477,7 +535,7 @@
           <!-- Step 0 -->
           <div class="roadmap-card card-f0 active-phase">
             <div class="roadmap-header" style="align-items: center;">
-              <img src="assets/GoogleUp.png" alt="GoogleUp posicionamiento local en Google Maps" width="117" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;">
+              <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp posicionamiento local en Google Maps" width="117" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;"></picture>
               <h3 class="roadmap-card-title" style="margin: 0;">DONDE TE ENCUENTRAN</h3>
             </div>
             <div class="roadmap-quote">"Si no estás en Google Maps, no existes"</div>
@@ -514,12 +572,12 @@
 
             <!-- Link Video Comercial -->
             <div style="margin-top: 1.25rem; display: flex; justify-content: center;">
-              <a href="javascript:void(0)" class="play-video-link play-video-btn" data-video="assets/fase0.mp4" aria-label="Ver Video Comercial GoogleUp">
+              <button type="button" class="play-video-link play-video-btn" data-video="/assets/fase0.mp4" aria-label="Ver Video Comercial GoogleUp">
                 <span class="play-icon-glow">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="transform: translateX(1px);"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 </span>
                 <span class="play-link-text">Video Comercial</span>
-              </a>
+              </button>
             </div>
 
             <ul class="roadmap-features">
@@ -529,14 +587,14 @@
               <li>Detección de fugas en la velocidad de carga móvil en tu web.</li>
             </ul>
             <div style="margin-top: 1.5rem;">
-              <a href="#calculadora" class="btn btn-primary" style="width: 100%; font-size: 0.9rem; padding: 0.6rem 1.2rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;">Iniciar Auditoría <img src="assets/GoogleUp.png" alt="GoogleUp" width="72" height="20" loading="lazy" decoding="async" style="height: 1.2em; width: auto; object-fit: contain;"></a>
+              <a href="#calculadora" class="btn btn-primary" style="width: 100%; font-size: 0.9rem; padding: 0.6rem 1.2rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;">Iniciar Auditoría <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="72" height="20" loading="lazy" decoding="async" style="height: 1.2em; width: auto; object-fit: contain;"></picture></a>
             </div>
           </div>
 
           <!-- Step 1 -->
           <div class="roadmap-card card-f1">
             <div class="roadmap-header" style="align-items: center;">
-              <img src="assets/MetaUp.png" alt="MetaUp estrategia en Facebook e Instagram" width="100" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;">
+              <picture><source srcset="/assets/MetaUp.webp" type="image/webp"><img src="/assets/MetaUp.png" alt="MetaUp estrategia en Facebook e Instagram" width="100" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;"></picture>
               <h3 class="roadmap-card-title" style="margin: 0;">DONDE TE ELIGEN</h3>
             </div>
             <div class="roadmap-quote">"Facebook e Instagram validan tu negocio"</div>
@@ -568,22 +626,22 @@
                 </div>
                 <div class="nup-ad-footer">
                   <div style="text-align: left;">
-                    <div class="nup-ad-domain">NEGOCIOUP.COM</div>
-                    <div class="nup-ad-headline" style="display: flex; align-items: center; gap: 4px;">Auditoría Gratis <img src="assets/GoogleUp.png" alt="GoogleUp" width="58" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain;"></div>
+                    <div class="nup-ad-domain">NEGOCIOUP.COM.MX</div>
+                    <div class="nup-ad-headline" style="display: flex; align-items: center; gap: 4px;">Auditoría Gratis <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="58" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain;"></picture></div>
                   </div>
-                  <button class="nup-ad-btn">Enviar Mensaje</button>
+                  <button type="button" class="nup-ad-btn">Enviar Mensaje</button>
                 </div>
               </div>
             </div>
 
             <!-- Link Video Comercial -->
             <div style="margin-top: 1.25rem; display: flex; justify-content: center;">
-              <a href="javascript:void(0)" class="play-video-link play-video-btn" data-video="assets/fase1.mp4" aria-label="Ver Video Comercial MetaUp">
+              <button type="button" class="play-video-link play-video-btn" data-video="/assets/fase1.mp4" aria-label="Ver Video Comercial MetaUp">
                 <span class="play-icon-glow">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="transform: translateX(1px);"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 </span>
                 <span class="play-link-text">Video Comercial</span>
-              </a>
+              </button>
             </div>
 
             <ul class="roadmap-features">
@@ -597,7 +655,7 @@
           <!-- Step 2 -->
           <div class="roadmap-card card-f2">
             <div class="roadmap-header" style="align-items: center;">
-              <img src="assets/NegocioUpPlus.png" alt="NegocioUp+ automatización con IA y CRM" width="134" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;">
+              <picture><source srcset="/assets/NegocioUpPlus.webp" type="image/webp"><img src="/assets/NegocioUpPlus.png" alt="NegocioUp+ automatización con IA y CRM" width="134" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;"></picture>
               <h3 class="roadmap-card-title" style="margin: 0;">DONDE NO PIERDES NADA</h3>
             </div>
             <div class="roadmap-quote">"WhatsApp automático para asegurar leads"</div>
@@ -629,12 +687,12 @@
 
             <!-- Link Video Comercial -->
             <div style="margin-top: 1.25rem; display: flex; justify-content: center;">
-              <a href="javascript:void(0)" class="play-video-link play-video-btn" data-video="assets/fase2.mp4" aria-label="Ver Video Comercial NegocioUp+">
+              <button type="button" class="play-video-link play-video-btn" data-video="/assets/fase2.mp4" aria-label="Ver Video Comercial NegocioUp+">
                 <span class="play-icon-glow">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="transform: translateX(1px);"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 </span>
                 <span class="play-link-text">Video Comercial</span>
-              </a>
+              </button>
             </div>
 
             <ul class="roadmap-features">
@@ -659,7 +717,7 @@
           <!-- Mock Phone Visual -->
           <div class="hero-visual" style="display: flex; justify-content: center;">
             <div class="glass-card" style="width: 100%; max-width: 320px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 36px; padding: 24px; box-shadow: 0 0 30px rgba(0, 242, 254, 0.15); font-family: 'Inter', sans-serif;">
-              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #5f6368; margin-bottom: 15px;" aria-hidden="true">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #94a3b8; margin-bottom: 15px;" aria-hidden="true">
                 <span>18:21</span>
                 <div style="width: 45px; height: 14px; background: #000; border-radius: 7px;"></div>
                 <span>5G 🔋</span>
@@ -688,7 +746,7 @@
                 </div>
                 <div>
                   <div style="font-size: 10.5px; font-weight: 800; color: #fff; margin: 0 0 2px 0;">Google Maps GBP</div>
-                  <p style="font-size: 8.5px; color: #5f6368; margin: 0;">Top 3 de visibilidad local.</p>
+                  <p style="font-size: 8.5px; color: #94a3b8; margin: 0;">Top 3 de visibilidad local.</p>
                 </div>
               </div>
               
@@ -700,13 +758,13 @@
                 <div style="display: flex; flex-direction: column; gap: 4px; font-size: 9.5px; color: #dadce0;">
                   <div><span style="color:#34A853;">✔</span> <span style="text-decoration: line-through; opacity: 0.5;">Optimización NAP Maps</span></div>
                   <div><span style="color:#34A853;">✔</span> <span style="text-decoration: line-through; opacity: 0.5;">Landing Page Ultra Rápida</span></div>
-                  <div><span style="color:#EA4335;">❌</span> <span style="color:#94a3b8; font-weight:bold;">Falta Meta CAPI (<img src="assets/MetaUp.png" alt="MetaUp" width="50" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;">)</span></div>
+                  <div><span style="color:#EA4335;">❌</span> <span style="color:#94a3b8; font-weight:bold;">Falta Meta CAPI (<picture><source srcset="/assets/MetaUp.webp" type="image/webp"><img src="/assets/MetaUp.png" alt="MetaUp" width="50" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;"></picture>)</span></div>
                 </div>
               </div>
               
               <div style="position: relative; background: rgba(0, 242, 254, 0.02); border: 1px solid rgba(0, 242, 254, 0.08); padding: 10px; border-radius: 12px; text-align: center; overflow: hidden; height: 48px;">
-                <span style="font-size: 9px; color: #00F2FE; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 2px;"><img src="assets/MetaUp.png" alt="MetaUp" width="50" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain; vertical-align: middle;"> — PENDIENTE</span>
-                <span style="font-size: 8px; color: #5f6368; display:block;">Métricas Meta Ads & CAPI</span>
+                <span style="font-size: 9px; color: #00F2FE; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 2px;"><picture><source srcset="/assets/MetaUp.webp" type="image/webp"><img src="/assets/MetaUp.png" alt="MetaUp" width="50" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain; vertical-align: middle;"></picture> — PENDIENTE</span>
+                <span style="font-size: 8px; color: #94a3b8; display:block;">Métricas Meta Ads &amp; CAPI</span>
                 <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(8,12,20,0.5); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; font-size: 12px;">🔒</div>
               </div>
             </div>
@@ -729,7 +787,7 @@
                 <span style="color: var(--brand-green); font-weight: bold;">✔</span> <strong>Google Maps en Vivo</strong>: Monitorea tu ascenso hacia el Top 3 de tu zona.
               </li>
               <li style="display: flex; align-items: center; gap: 10px;">
-                <span style="color: var(--brand-green); font-weight: bold;">✔</span> <strong>Camino Seguro (Roadmap)</strong>: Revisa con candados visuales cuándo estás listo para <img src="assets/MetaUp.png" alt="MetaUp" width="56" height="18" loading="lazy" decoding="async" style="height: 1.1em; width: auto; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;"> (Meta Ads) y <img src="assets/NegocioUpPlus.png" alt="NegocioUp+" width="75" height="18" loading="lazy" decoding="async" style="height: 1.1em; width: auto; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;"> (Automatización).
+                <span style="color: var(--brand-green); font-weight: bold;">✔</span> <strong>Camino Seguro (Roadmap)</strong>: Revisa con candados visuales cuándo estás listo para <picture><source srcset="/assets/MetaUp.webp" type="image/webp"><img src="/assets/MetaUp.png" alt="MetaUp" width="56" height="18" loading="lazy" decoding="async" style="height: 1.1em; width: auto; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;"></picture> (Meta Ads) y <picture><source srcset="/assets/NegocioUpPlus.webp" type="image/webp"><img src="/assets/NegocioUpPlus.png" alt="NegocioUp+" width="75" height="18" loading="lazy" decoding="async" style="height: 1.1em; width: auto; vertical-align: middle; display: inline-block; margin-bottom: 0.1em;"></picture> (Automatización).
               </li>
             </ul>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
@@ -760,56 +818,57 @@
             <div class="calc-sliders">
               <div class="calc-group">
                 <div class="calc-label-row">
-                  <label for="spend_range" class="calc-label">Presupuesto en Pauta Estimado ($)</label>
-                  <span class="calc-value-badge" id="spend_val">$5,000</span>
+                  <label for="spend_range" class="calc-label">Presupuesto en Pauta Estimado (MXN)</label>
+                  <span class="calc-value-badge" id="spend_val">$15,000</span>
                 </div>
-                <input type="range" id="spend_range" class="slider-input" min="500" max="20000" step="500" value="5000">
+                <input type="range" id="spend_range" class="slider-input" min="5000" max="150000" step="1000" value="15000">
               </div>
               <div class="calc-group">
                 <div class="calc-label-row">
-                  <label for="cpc_range" class="calc-label">Costo por Contacto en tu zona ($)</label>
-                  <span class="calc-value-badge" id="cpc_val">$1.20</span>
+                  <label for="cpc_range" class="calc-label">Costo por Contacto en tu zona (MXN)</label>
+                  <span class="calc-value-badge" id="cpc_val">$18</span>
                 </div>
-                <input type="range" id="cpc_range" class="slider-input" min="0.10" max="10.00" step="0.10" value="1.20">
+                <input type="range" id="cpc_range" class="slider-input" min="5" max="80" step="1" value="18">
               </div>
               <div class="calc-group">
                 <div class="calc-label-row">
-                  <label for="cr_range" class="calc-label">Tasa de Cierre en Redes (%)</label>
-                  <span class="calc-value-badge" id="cr_val">1.5%</span>
+                  <label for="cr_range" class="calc-label">Tasa de Cierre Estimada (%)</label>
+                  <span class="calc-value-badge" id="cr_val">2.0%</span>
                 </div>
-                <input type="range" id="cr_range" class="slider-input" min="0.1" max="10.0" step="0.1" value="1.5">
+                <input type="range" id="cr_range" class="slider-input" min="0.5" max="10.0" step="0.1" value="2.0">
               </div>
               <div class="calc-group">
                 <div class="calc-label-row">
-                  <label for="aov_range" class="calc-label">Venta Promedio por Cliente - AOV ($)</label>
-                  <span class="calc-value-badge" id="aov_val">$150</span>
+                  <label for="aov_range" class="calc-label">Venta Promedio por Cliente - AOV (MXN)</label>
+                  <span class="calc-value-badge" id="aov_val">$2,500</span>
                 </div>
-                <input type="range" id="aov_range" class="slider-input" min="10" max="1000" step="10" value="150">
+                <input type="range" id="aov_range" class="slider-input" min="500" max="25000" step="250" value="2500">
               </div>
             </div>
+            <p class="calc-disclaimer">Estimación orientativa en pesos mexicanos (MXN) basada en los parámetros ingresados; el rendimiento real depende del giro, oferta y seguimiento comercial.</p>
           </div>
 
           <!-- Outputs & Form -->
           <div class="calc-panel-right">
             <div class="calc-metric-box danger-box" style="margin-bottom: 1rem;">
-              <div class="calc-metric-label">Dinero que estás perdiendo al mes</div>
+              <div class="calc-metric-label">Potencial mensual estimado sin optimizar (MXN)</div>
               <div class="calc-metric-val text-gradient-red" id="calc_lost_rev">$0</div>
             </div>
             
             <div class="calc-comparison" style="margin-bottom: 1.5rem;">
               <div class="calc-comp-box">
                 <div class="calc-comp-label">Retorno Actual (ROAS)</div>
-                <div class="calc-comp-val" id="calc_current_roas" style="color: var(--brand-red);">1.88x</div>
+                <div class="calc-comp-val" id="calc_current_roas" style="color: var(--brand-red);">2.78x</div>
               </div>
               <div class="calc-comp-box">
-                <div class="calc-comp-label" style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">Retorno con <img src="assets/GoogleUp.png" alt="GoogleUp" width="58" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain; vertical-align: middle;"> + Automatización</div>
-                <div class="calc-comp-val" id="calc_optimized_roas" style="color: var(--brand-green);">3.00x</div>
+                <div class="calc-comp-label" style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">Retorno con <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="58" height="16" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain; vertical-align: middle;"></picture> + Automatización</div>
+                <div class="calc-comp-val" id="calc_optimized_roas" style="color: var(--brand-green);">4.86x</div>
               </div>
             </div>
 
             <!-- Lead Form Fase 0 -->
             <div class="glass-card" style="padding: 1.5rem; border-color: rgba(66, 133, 244, 0.15);" id="form_wrapper">
-              <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.35rem; flex-wrap: wrap;">Solicita tu Auditoría <img src="assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.15em; width: auto; object-fit: contain; vertical-align: middle;"> Gratis</h3>
+              <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.35rem; flex-wrap: wrap;">Solicita tu Auditoría <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.15em; width: auto; object-fit: contain; vertical-align: middle;"></picture> Gratis</h3>
               <form id="lead_form" novalidate>
                 <div class="form-group" style="margin-bottom: 0.75rem;">
                   <label for="user_name" class="form-label">Nombre del Dueño / Negocio</label>
@@ -820,30 +879,35 @@
                   <input type="email" id="user_email" class="form-input" placeholder="alejandro@miempresa.com" required style="padding: 0.5rem 0.75rem;">
                 </div>
                 <div class="form-group" style="margin-bottom: 0.75rem;">
-                  <label for="user_website" class="form-label">Sitio Web / Facebook Page</label>
+                  <label for="user_website" class="form-label">Sitio Web / Ficha Google Maps</label>
                   <input type="url" id="user_website" class="form-input" placeholder="https://minegocio.com" required style="padding: 0.5rem 0.75rem;">
                 </div>
+                <label class="consent-checkbox">
+                  <input type="checkbox" name="privacy_consent" required>
+                  <span>Acepto el <a href="/aviso-de-privacidad/" target="_blank" rel="noopener">Aviso de Privacidad</a> para recibir mi diagnóstico digital.</span>
+                </label>
                 
-                <button type="submit" class="btn btn-primary" style="width: 100%; border: none; padding: 0.8rem; font-size: 0.95rem; margin-top: 0.5rem;" id="lead_submit_btn">
+                <button type="submit" class="btn btn-primary" style="width: 100%; border: none; padding: 0.8rem; font-size: 0.95rem; margin-top: 0.25rem;" id="lead_submit_btn">
                   Iniciar Diagnóstico Gratis
                 </button>
+                <div id="lead_form_status" class="form-inline-error" role="alert"></div>
               </form>
 
               <!-- Progress bar simulator container -->
               <div id="ai_progress_container" style="display: none; margin-top: 1rem;">
                 <div style="font-size: 0.8rem; font-weight: 700; margin-bottom: 0.5rem; text-align: center; color: var(--brand-blue);" id="ai_progress_text">
-                  IA NegocioUp analizando tu visibilidad en Google Maps...
+                  Analizando señales locales en Google Maps...
                 </div>
                 <div class="multicolor-progress-bar">
                   <div class="progress-bar-fill" id="ai_progress_fill"></div>
                 </div>
                 <div style="font-size: 0.7rem; color: var(--brand-text-muted); text-align: center; margin-top: 0.4rem;">
-                  Enviando reporte a tu WhatsApp y Email...
+                  Registrando solicitud con nuestro equipo en Playa del Carmen...
                 </div>
               </div>
 
               <div class="form-disclaimer" style="margin-top: 0.75rem; font-size: 0.75rem;">
-                <span>🔒 Cifrado SHA-256 local. Compatible con el Sistema Operativo de Ventas de NegocioUp.</span>
+                <span>🔒 Medición cifrada compatible con Google Consent Mode v2.</span>
               </div>
             </div>
           </div>
@@ -857,7 +921,7 @@
         <div class="section-title-wrapper">
           <span class="section-badge">Tabla Comparativa</span>
           <h2 class="section-title" style="color: #ffffff;">Estructura del Roadmap Ecosistema Google + Automatización</h2>
-          <p class="section-subtitle" style="display: flex; align-items: center; justify-content: center; gap: 0.35rem; flex-wrap: wrap;">El cimiento obligatorio es <img src="assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain; vertical-align: middle;">. Sin él, no hay posicionamiento ni control de visitas real en tu zona.</p>
+          <p class="section-subtitle" style="display: flex; align-items: center; justify-content: center; gap: 0.35rem; flex-wrap: wrap;">El cimiento obligatorio es <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.1em; width: auto; object-fit: contain; vertical-align: middle;"></picture>. Sin él, no hay posicionamiento ni control de visitas real en tu zona.</p>
         </div>
 
         <div class="pricing-table-wrapper" style="background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255,255,255,0.08);">
@@ -867,19 +931,19 @@
                 <th style="color: #ffffff; border-bottom: 2px solid rgba(255,255,255,0.1);">Características / Beneficios</th>
                 <th class="table-highlight-col" style="border-bottom: 2px solid var(--google-blue);">
                   <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; justify-content: center;">
-                    <img src="assets/GoogleUp.png" alt="GoogleUp" width="117" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;">
+                    <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="117" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;"></picture>
                     <span style="font-size: 0.85rem; font-weight: 800; display: block; margin-top: 4px; color: #ffffff;">Dónde te Encuentran</span>
                   </div>
                 </th>
                 <th style="border-bottom: 2px solid var(--google-yellow);">
                   <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; justify-content: center;">
-                    <img src="assets/MetaUp.png" alt="MetaUp" width="100" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;">
+                    <picture><source srcset="/assets/MetaUp.webp" type="image/webp"><img src="/assets/MetaUp.png" alt="MetaUp" width="100" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;"></picture>
                     <span style="font-size: 0.85rem; font-weight: 800; display: block; margin-top: 4px; color: #ffffff;">Dónde te Eligen</span>
                   </div>
                 </th>
                 <th style="border-bottom: 2px solid var(--google-green);">
                   <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; justify-content: center;">
-                    <img src="assets/NegocioUpPlus.png" alt="NegocioUp+" width="134" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;">
+                    <picture><source srcset="/assets/NegocioUpPlus.webp" type="image/webp"><img src="/assets/NegocioUpPlus.png" alt="NegocioUp+" width="134" height="32" loading="lazy" decoding="async" style="height: 32px; width: auto; object-fit: contain;"></picture>
                     <span style="font-size: 0.85rem; font-weight: 800; display: block; margin-top: 4px; color: #ffffff;">Donde no Pierdes Nada</span>
                   </div>
                 </th>
@@ -927,7 +991,7 @@
         </div>
 
         <div style="background-color: rgba(66, 133, 244, 0.08); border-left: 4px solid var(--brand-blue); padding: 1.25rem; border-radius: 4px; margin-top: 2rem; font-size: 0.9rem; color: #e2e8f0;">
-          <strong>Importante:</strong> Empezar campañas pagadas en redes sociales sin haber asegurado que te encuentren en Google Maps y sin optimizar tu Perfil de Empresa es tirar el dinero. <img src="assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.15em; width: auto; object-fit: contain; vertical-align: middle;"> es la llave que abre el retorno en tus campañas.
+          <strong>Importante:</strong> Empezar campañas pagadas en redes sociales sin haber asegurado que te encuentren en Google Maps y sin optimizar tu Perfil de Empresa es tirar el dinero. <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.15em; width: auto; object-fit: contain; vertical-align: middle;"></picture> es la llave que abre el retorno en tus campañas.
         </div>
       </div>
     </section>
@@ -938,7 +1002,7 @@
         <div class="section-title-wrapper">
           <span class="section-badge">Soluciones Especializadas</span>
           <h2 class="section-title">Servicios en Playa del Carmen y Riviera Maya</h2>
-          <p class="section-subtitle">Atendemos negocios locales, clínicas, despachos y desarrollos inmobiliarios en Playa del Carmen, Puerto Morelos, Tulum y Cancún.</p>
+          <p class="section-subtitle">Atendemos negocios locales, clínicas, despachos y desarrollos inmobiliarios en Playa del Carmen, Puerto Morelos, Tulum y Cancún. <a href="/servicios/" style="color: #60a5fa; text-decoration: underline;">Explora el catálogo completo</a>.</p>
         </div>
 
         <div class="service-cards-grid cols-4">
@@ -976,6 +1040,36 @@
               <p class="service-card-desc">Agentes conversacionales 24/7 en WhatsApp e implementación de GoHighLevel CRM para no perder ningún prospecto.</p>
             </div>
             <a href="/automatizacion-ia-crm/" class="service-card-link">Ver servicio completo &rarr;</a>
+          </article>
+        </div>
+
+        <!-- E-E-A-T & Cobertura Local Hub -->
+        <div class="related-services-grid cols-3" style="margin-top: 2rem;">
+          <article class="zone-card">
+            <div>
+              <span class="service-card-tag">Agencia</span>
+              <h3 class="service-card-title">Sobre NegocioUp</h3>
+              <p class="service-card-desc">Conoce nuestra metodología, razón social (Enlace Creativo, S.A. de C.V.) y enfoque práctico en Quintana Roo.</p>
+            </div>
+            <a href="/nosotros/" class="service-card-link">Conocer la agencia &rarr;</a>
+          </article>
+
+          <article class="zone-card">
+            <div>
+              <span class="service-card-tag">Cobertura Regional</span>
+              <h3 class="service-card-title">Zonas en la Riviera Maya</h3>
+              <p class="service-card-desc">Estrategias locales adaptadas a Playa del Carmen, Puerto Morelos, Tulum y Cancún.</p>
+            </div>
+            <a href="/zonas-de-cobertura-riviera-maya/" class="service-card-link">Ver zonas de cobertura &rarr;</a>
+          </article>
+
+          <article class="zone-card">
+            <div>
+              <span class="service-card-tag">Guías Local Pack</span>
+              <h3 class="service-card-title">Recursos y Checklists</h3>
+              <p class="service-card-desc">Guías prácticas para posicionar en Google Maps y auditar tus campañas antes de invertir.</p>
+            </div>
+            <a href="/recursos/" class="service-card-link">Ir a Recursos &rarr;</a>
           </article>
         </div>
       </div>
@@ -1050,6 +1144,10 @@
                 <label for="contact_message" class="form-label">Cuéntanos brevemente tu proyecto</label>
                 <textarea id="contact_message" name="message" rows="3" class="form-input" placeholder="Objetivo, ciudad en la Riviera Maya y sitio web actual (si tienes)..."></textarea>
               </div>
+              <label class="consent-checkbox">
+                <input type="checkbox" name="privacy_consent" required>
+                <span>He leído y acepto el <a href="/aviso-de-privacidad/" target="_blank" rel="noopener">Aviso de Privacidad</a>.</span>
+              </label>
               <button type="submit" class="btn btn-primary" style="width: 100%;" id="contact_submit_btn">
                 Solicitar Propuesta por Correo
               </button>
@@ -1064,21 +1162,21 @@
   <!-- Success Modal Popup -->
   <div class="modal-overlay" id="success_modal" role="dialog" aria-modal="true" aria-labelledby="modal_success_title">
     <div class="modal-content propuesta-card">
-      <button class="modal-close" id="modal_close_btn" aria-label="Cerrar modal">&times;</button>
+      <button type="button" class="modal-close" id="modal_close_btn" aria-label="Cerrar modal">&times;</button>
       <div class="modal-success-icon">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </div>
-      <h3 class="modal-title" id="modal_success_title">¡Reporte Enviado a tu WhatsApp!</h3>
-      <p class="modal-text">Tu diagnóstico de visibilidad local en Google Maps está listo. Lo hemos vinculado a tu Motor de Automatización de NegocioUp y enviado un reporte ejecutivo a tu contacto.</p>
+      <h3 class="modal-title" id="modal_success_title">¡Solicitud de Auditoría Recibida!</h3>
+      <p class="modal-text">Registramos tus datos correctamente para revisar tu visibilidad en Google Maps y velocidad web en Playa del Carmen. Si quieres acelerar tu diagnóstico ahora mismo, escríbenos por WhatsApp.</p>
       
       <div style="display: flex; flex-direction: column; gap: 1rem;">
-        <a href="checklist.html" target="_blank" class="btn btn-primary" id="modal_download_btn" style="width: 100%;">
+        <a href="/checklist.html" target="_blank" class="btn btn-primary" id="modal_download_btn" style="width: 100%;">
           Ver Checklist e Imprimir PDF
         </a>
-        <a href="https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20mi%20Auditor%C3%ADa%20GoogleUp%20para%20que%20Google%20me%20ponga%20en%20lo%20m%C3%A1s%20alto." target="_blank" rel="noopener" class="btn btn-secondary" style="border-color: #34A853; color: #34A853;" id="modal_whatsapp_btn">
-          Chatear con un Auditor en WhatsApp
+        <a href="https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20acabo%20de%20solicitar%20mi%20Auditor%C3%ADa%20GoogleUp%20y%20quiero%20revisar%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-secondary" style="border-color: #34A853; color: #34A853;" id="modal_whatsapp_btn">
+          Chatear con un Especialista en WhatsApp
         </a>
       </div>
     </div>
@@ -1103,33 +1201,37 @@
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Servicios</h4>
+          <p class="footer-col-title">Servicios</p>
           <ul class="footer-nap-list">
+            <li><a href="/servicios/">Catálogo de Servicios</a></li>
             <li><a href="/diseno-web-playa-del-carmen/">Diseño Web Playa del Carmen</a></li>
             <li><a href="/seo-local-playa-del-carmen/">SEO Local &amp; Google Maps</a></li>
             <li><a href="/produccion-audiovisual-riviera-maya/">Producción Audiovisual Riviera Maya</a></li>
             <li><a href="/automatizacion-ia-crm/">Automatización con IA y CRM</a></li>
-            <li><a href="/checklist.html">Checklist Google Ads</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Contacto (NAP)</h4>
+          <p class="footer-col-title">Empresa y Legales</p>
+          <ul class="footer-nap-list">
+            <li><a href="/nosotros/">Sobre NegocioUp</a></li>
+            <li><a href="/zonas-de-cobertura-riviera-maya/">Zonas de Cobertura</a></li>
+            <li><a href="/recursos/">Recursos Local Pack</a></li>
+            <li><a href="/aviso-de-privacidad/">Aviso de Privacidad</a></li>
+            <li><a href="/politica-de-cookies/">Política de Cookies</a></li>
+            <li><a href="/terminos-y-condiciones/">Términos y Condiciones</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Contacto (NAP) y Horarios</p>
           <ul class="footer-nap-list">
             <li><strong>NegocioUp</strong></li>
             <li>Playa del Carmen, Quintana Roo, México</li>
             <li>Tel: <a href="tel:+526626366303">+526626366303</a></li>
             <li>Email: <a href="mailto:info@negocioup.com.mx">info@negocioup.com.mx</a></li>
+            <li>Lun-Vie 9:00-18:00 · Sáb 9:00-14:00</li>
             <li><a href="https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7" target="_blank" rel="noopener">Ver ubicación en Google Maps</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-col-title">Horarios y Cobertura</h4>
-          <ul class="footer-nap-list">
-            <li>Lunes a Viernes: 9:00 - 18:00</li>
-            <li>Sábado: 9:00 - 14:00</li>
-            <li>Playa del Carmen, Puerto Morelos, Tulum, Cancún y Riviera Maya</li>
             <li><a href="https://www.facebook.com/negocioup.com.mx" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/negocioup.com.mx" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>
@@ -1139,8 +1241,8 @@
         <p class="footer-copy">&copy; 2026 NegocioUp · Enlace Creativo, S.A. de C.V. Todos los derechos reservados.</p>
         <ul class="footer-links">
           <li><a href="/portal.html" id="footer_link_portal">Acceso Clientes</a></li>
-          <li><a href="#contacto" id="footer_link_contact">Contacto</a></li>
-          <li><a href="https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><a href="/contacto/" id="footer_link_contact">Contacto</a></li>
+          <li><button type="button" class="btn-link-footer" data-open-cookie-settings>Configurar cookies</button></li>
         </ul>
       </div>
     </div>
@@ -1149,7 +1251,7 @@
   <!-- Floating WhatsApp Button -->
   <div class="whatsapp-float-container" id="whatsapp_float">
     <div class="whatsapp-tooltip" id="whatsapp_tooltip" style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-      ¿Iniciamos con <img src="assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.15em; width: auto; object-fit: contain; vertical-align: middle;"> hoy mismo?
+      ¿Iniciamos con <picture><source srcset="/assets/GoogleUp.webp" type="image/webp"><img src="/assets/GoogleUp.png" alt="GoogleUp" width="66" height="18" loading="lazy" decoding="async" style="height: 1.15em; width: auto; object-fit: contain; vertical-align: middle;"></picture> hoy mismo?
     </div>
     <a href="https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20mi%20Auditor%C3%ADa%20GoogleUp%20para%20que%20Google%20me%20ponga%20en%20lo%20m%C3%A1s%20alto." target="_blank" rel="noopener" class="whatsapp-btn" id="whatsapp_btn" aria-label="Chatear con un experto en WhatsApp">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
@@ -1159,10 +1261,10 @@
   </div>
 
   <!-- Phone Video Modal -->
-  <div class="video-modal-overlay" id="video_modal" role="dialog" aria-modal="true">
+  <div class="video-modal-overlay" id="video_modal" role="dialog" aria-modal="true" aria-label="Reproductor de video comercial">
     <div id="video_modal_container_wrapper" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
       <!-- Close Button -->
-      <button id="video_modal_close" class="video-modal-close" aria-label="Cerrar reproductor">&times;</button>
+      <button type="button" id="video_modal_close" class="video-modal-close" aria-label="Cerrar reproductor">&times;</button>
       
       <!-- Phone Emulator Container -->
       <div class="phone-emulator">
@@ -1189,103 +1291,7 @@
     </div>
   </div>
 
-  <!-- ============================================== -->
-  <!-- BANNER DE COOKIES COHESIVO - NEGOCIOUP SLATE -->
-  <!-- ============================================== -->
-  <div id="cookie-consent-banner" style="display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 580px; background: rgba(8, 12, 20, 0.95); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 15px rgba(59, 130, 246, 0.15); z-index: 10000; box-sizing: border-box; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-family: 'Inter', sans-serif;">
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <div style="text-align: left;">
-        <div style="font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 1.2rem;">🍪</span> Control de Cookies y Consentimiento
-        </div>
-        <p style="font-size: 0.8rem; color: #94a3b8; line-height: 1.5; margin: 0;">
-          Para cumplir con Google Consent Mode v2, configuramos los servicios en segundo plano. NegocioUp utiliza cookies de Google Analytics 4 y GTM para medir visitas y optimizar campañas sin almacenar datos sensibles.
-        </p>
-      </div>
-      <div style="display: flex; gap: 8px; justify-content: flex-end; width: 100%;">
-        <button id="btn-cookie-reject" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; padding: 10px 16px; border-radius: 9999px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.2s;">
-          Denegar
-        </button>
-        <button id="btn-cookie-accept" style="background: #3b82f6; border: none; color: #ffffff; padding: 10px 20px; border-radius: 9999px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">
-          Aceptar Todo
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Scripts original -->
-  <script src="scripts/main.js?v=1.2" defer></script>
-
-  <!-- Script nuevo para procesar el Consent Mode v2 de Google al presionar Aceptar Todo -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var banner = document.getElementById('cookie-consent-banner');
-      var btnAccept = document.getElementById('btn-cookie-accept');
-      var btnReject = document.getElementById('btn-cookie-reject');
-
-      // Si no existe respuesta guardada en localStorage, mostrar banner tras 1.5 segundos
-      if (!localStorage.getItem('cookie_consent')) {
-        setTimeout(function() {
-          if (banner) {
-            banner.style.display = 'block';
-            banner.style.opacity = '0';
-            banner.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            banner.style.transform = 'translate(-50%, 10px)';
-            setTimeout(function() {
-              banner.style.opacity = '1';
-              banner.style.transform = 'translate(-50%, 0)';
-            }, 50);
-          }
-        }, 1500);
-      }
-
-      function updateConsentState(granted) {
-        var status = granted ? 'granted' : 'denied';
-        
-        // 1. Envío formal a la API de gtag
-        gtag('consent', 'update', {
-          'ad_storage': status,
-          'analytics_storage': status,
-          'ad_user_data': status,
-          'ad_personalization': status
-        });
-
-        // 2. Envío a dataLayer de un evento personalizado para forzar la actualización en GTM
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          'event': 'consent_updated',
-          'consent_state': status
-        });
-      }
-
-      if (btnAccept) {
-        btnAccept.addEventListener('click', function() {
-          localStorage.setItem('cookie_consent', 'accepted');
-          updateConsentState(true);
-          if (banner) {
-            banner.style.opacity = '0';
-            banner.style.transform = 'translate(-50%, 10px)';
-            setTimeout(function() {
-              banner.style.display = 'none';
-            }, 400);
-          }
-        });
-      }
-
-      if (btnReject) {
-        btnReject.addEventListener('click', function() {
-          localStorage.setItem('cookie_consent', 'rejected');
-          updateConsentState(false);
-          if (banner) {
-            banner.style.opacity = '0';
-            banner.style.transform = 'translate(-50%, 10px)';
-            setTimeout(function() {
-              banner.style.display = 'none';
-            }, 400);
-          }
-        });
-      }
-    });
-  </script>
+  <!-- Core Scripts (Unified Consent Mode v2 + Calculator + Forms) -->
+  <script src="/scripts/main.min.js?v=2.0" defer></script>
 </body>
 </html>

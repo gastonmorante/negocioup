@@ -28,6 +28,8 @@
         'wait_for_update': 500
       });
     }
+    gtag('set', 'url_passthrough', true);
+    gtag('set', 'ads_data_redaction', true);
     gtag('js', new Date());
   </script>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -42,9 +44,13 @@
   <meta name="description" content="Posicionamiento SEO local y Google Maps en Playa del Carmen y Riviera Maya. Sube al Local Pack, optimiza tu perfil y atrae clientes. Auditoría gratuita.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.negocioup.com.mx/seo-local-playa-del-carmen/">
+  <link rel="alternate" hreflang="es-MX" href="https://www.negocioup.com.mx/seo-local-playa-del-carmen/">
+  <meta name="theme-color" content="#0b0f19">
   <meta name="geo.region" content="MX-ROO">
   <meta name="geo.placename" content="Playa del Carmen, Quintana Roo, México">
 
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 40'><rect x='5' y='22' width='6' height='12' rx='1.5' fill='%2334A853'/><rect x='15' y='16' width='6' height='18' rx='1.5' fill='%23FBBC05'/><rect x='25' y='10' width='6' height='24' rx='1.5' fill='%234285F4'/><rect x='35' y='4' width='6' height='30' rx='1.5' fill='%23EA4335'/></svg>">
 
   <meta property="og:type" content="website">
@@ -53,17 +59,18 @@
   <meta property="og:url" content="https://www.negocioup.com.mx/seo-local-playa-del-carmen/">
   <meta property="og:title" content="SEO Local y Google Maps en Playa del Carmen | NegocioUp">
   <meta property="og:description" content="Posicionamiento SEO local y Google Maps en Playa del Carmen y Riviera Maya. Sube al Local Pack, optimiza tu perfil y atrae clientes. Auditoría gratuita.">
-  <meta property="og:image" content="https://www.negocioup.com.mx/assets/dashboard_hero.png">
+  <meta property="og:image" content="https://www.negocioup.com.mx/assets/og-negocioup.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SEO Local y Google Maps en Playa del Carmen | NegocioUp">
   <meta name="twitter:description" content="Posicionamiento SEO local y Google Maps en Playa del Carmen y Riviera Maya. Sube al Local Pack, optimiza tu perfil y atrae clientes. Auditoría gratuita.">
-  <meta name="twitter:image" content="https://www.negocioup.com.mx/assets/dashboard_hero.png">
+  <meta name="twitter:image" content="https://www.negocioup.com.mx/assets/og-negocioup.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.css?v=1.2">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.min.css?v=2.0">
   <style>
     body.portal-theme header {
       background: rgba(8, 12, 20, 0.85);
@@ -90,91 +97,125 @@
       color: var(--text-primary);
     }
   </style>
-
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "@id": "https://www.negocioup.com.mx/seo-local-playa-del-carmen/#service",
-        "name": "Posicionamiento SEO Local y Google Maps en Playa del Carmen",
-        "serviceType": "SEO Local y Optimización de Google Business Profile",
-        "description": "Optimización técnica de Google Business Profile, consistencia NAP, Schema LocalBusiness, arquitectura web local y gestión de reseñas para el Local Pack de Google Maps en Playa del Carmen y la Riviera Maya.",
-        "url": "https://www.negocioup.com.mx/seo-local-playa-del-carmen/",
-        "provider": {
-          "@type": ["ProfessionalService", "MarketingAgency"],
-          "@id": "https://www.negocioup.com.mx/#localbusiness",
-          "name": "NegocioUp",
-          "telephone": "+526626366303",
-          "email": "info@negocioup.com.mx",
-          "hasMap": "https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Playa del Carmen",
-            "addressRegion": "Q.R.",
-            "addressCountry": "MX"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.negocioup.com.mx/seo-local-playa-del-carmen/#service",
+      "name": "Posicionamiento SEO Local y Google Maps en Playa del Carmen",
+      "serviceType": "SEO Local y Optimización de Google Business Profile",
+      "description": "Optimización técnica de Google Business Profile, consistencia NAP, Schema LocalBusiness, arquitectura web local y gestión de reseñas para el Local Pack de Google Maps en Playa del Carmen y la Riviera Maya.",
+      "url": "https://www.negocioup.com.mx/seo-local-playa-del-carmen/",
+      "provider": {
+        "@type": [
+          "ProfessionalService",
+          "MarketingAgency"
+        ],
+        "@id": "https://www.negocioup.com.mx/#localbusiness",
+        "name": "NegocioUp",
+        "legalName": "Enlace Creativo, S.A. de C.V.",
+        "telephone": "+526626366303",
+        "email": "info@negocioup.com.mx",
+        "hasMap": "https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Playa del Carmen",
+          "addressRegion": "Q.R.",
+          "addressCountry": "MX"
+        }
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Playa del Carmen"
+        },
+        {
+          "@type": "City",
+          "name": "Puerto Morelos"
+        },
+        {
+          "@type": "City",
+          "name": "Tulum"
+        },
+        {
+          "@type": "City",
+          "name": "Cancún"
+        },
+        {
+          "@type": "Place",
+          "name": "Riviera Maya, Quintana Roo"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Por qué mi negocio no aparece en el Top 3 de Google Maps en Playa del Carmen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generalmente ocurre por categorías primarias o secundarias mal configuradas, datos NAP inconsistentes entre tu web y directorios, falta de señales locales en tu sitio o baja actividad de reseñas y fotos."
           }
         },
-        "areaServed": [
-          { "@type": "City", "name": "Playa del Carmen" },
-          { "@type": "City", "name": "Puerto Morelos" },
-          { "@type": "City", "name": "Tulum" },
-          { "@type": "City", "name": "Cancún" },
-          { "@type": "Place", "name": "Riviera Maya, Quintana Roo" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Por qué mi negocio no aparece en el Top 3 de Google Maps en Playa del Carmen?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Generalmente ocurre por categorías primarias o secundarias mal configuradas, datos NAP inconsistentes entre tu web y directorios, falta de señales locales en tu sitio o baja actividad de reseñas y fotos."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿En cuánto tiempo se ven mejoras en el Local Pack de Google?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Las correcciones técnicas de ficha, NAP y Schema comienzan a reflejar movimientos en las primeras 3 a 6 semanas, consolidándose entre los 60 y 90 días según la competencia del giro."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Trabajan también en Tulum, Puerto Morelos y Cancún?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. Optimizamos estrategias de SEO Local para negocios y desarrollos ubicados en Playa del Carmen, Puerto Morelos, Tulum, Cancún y toda la Riviera Maya."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Es necesario tener sitio web para posicionar mejor en Google Maps?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí es altamente recomendable. Google cruza la relevancia, autoridad y datos estructurados de tu sitio web con tu ficha de Google Business Profile para decidir quién aparece primero."
-            }
+        {
+          "@type": "Question",
+          "name": "¿En cuánto tiempo se ven mejoras en el Local Pack de Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las correcciones técnicas de ficha, NAP y Schema comienzan a reflejar movimientos en las primeras 3 a 6 semanas, consolidándose entre los 60 y 90 días según la competencia del giro."
           }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.negocioup.com.mx/" },
-          { "@type": "ListItem", "position": 2, "name": "SEO Local y Google Maps en Playa del Carmen", "item": "https://www.negocioup.com.mx/seo-local-playa-del-carmen/" }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Trabajan también en Tulum, Puerto Morelos y Cancún?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Optimizamos estrategias de SEO Local para negocios y desarrollos ubicados en Playa del Carmen, Puerto Morelos, Tulum, Cancún y toda la Riviera Maya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es necesario tener sitio web para posicionar mejor en Google Maps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí es altamente recomendable. Google cruza la relevancia, autoridad y datos estructurados de tu sitio web con tu ficha de Google Business Profile para decidir quién aparece primero."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.negocioup.com.mx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Servicios",
+          "item": "https://www.negocioup.com.mx/servicios/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SEO Local y Google Maps en Playa del Carmen",
+          "item": "https://www.negocioup.com.mx/seo-local-playa-del-carmen/"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body class="portal-theme">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFLB2MVL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
   <header>
     <div class="container header-container">
       <div style="display: flex; align-items: center; gap: 1.25rem;">
@@ -188,11 +229,25 @@
           </svg>
         </a>
         <nav class="nav-links" aria-label="Navegación principal">
-          <a href="/diseno-web-playa-del-carmen/" class="nav-link">Diseño Web</a>
-          <a href="/seo-local-playa-del-carmen/" class="nav-link active">SEO Local</a>
-          <a href="/produccion-audiovisual-riviera-maya/" class="nav-link">Audiovisual</a>
-          <a href="/automatizacion-ia-crm/" class="nav-link">IA &amp; CRM</a>
-          <a href="#contacto" class="nav-link">Contacto</a>
+          <a href="/" class="nav-link">Inicio</a>
+          <div class="nav-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger active" id="nav_services_toggle" aria-expanded="false" aria-haspopup="true">
+              Servicios
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="/servicios/" class="" role="menuitem">Todos los Servicios</a>
+              <div class="nav-dropdown-divider"></div>
+              <a href="/diseno-web-playa-del-carmen/" class="" role="menuitem">Diseño Web en Playa del Carmen</a>
+              <a href="/seo-local-playa-del-carmen/" class=" active" role="menuitem">SEO Local y Google Maps</a>
+              <a href="/produccion-audiovisual-riviera-maya/" class="" role="menuitem">Producción Audiovisual Riviera Maya</a>
+              <a href="/automatizacion-ia-crm/" class="" role="menuitem">Automatización con IA y CRM</a>
+            </div>
+          </div>
+          <a href="/nosotros/" class="nav-link">Nosotros</a>
+          <a href="/zonas-de-cobertura-riviera-maya/" class="nav-link">Cobertura</a>
+          <a href="/recursos/" class="nav-link">Recursos</a>
+          <a href="/contacto/" class="nav-link">Contacto</a>
         </nav>
       </div>
       <div class="header-actions">
@@ -203,43 +258,33 @@
       </div>
     </div>
     <nav class="mobile-nav-drawer" id="mobile_nav_drawer" aria-label="Menú móvil">
-      <a href="/diseno-web-playa-del-carmen/">Diseño Web en Playa del Carmen</a>
-      <a href="/seo-local-playa-del-carmen/" class="active">SEO Local y Google Maps</a>
-      <a href="/produccion-audiovisual-riviera-maya/">Producción Audiovisual Riviera Maya</a>
-      <a href="/automatizacion-ia-crm/">Automatización con IA y CRM</a>
-      <a href="#contacto">Contacto y Auditoría</a>
+      <a href="/" class="">Inicio</a>
+      <a href="/servicios/" class="">Todos los Servicios</a>
+      <a href="/diseno-web-playa-del-carmen/" class="">Diseño Web en Playa del Carmen</a>
+      <a href="/seo-local-playa-del-carmen/" class=" active">SEO Local y Google Maps</a>
+      <a href="/produccion-audiovisual-riviera-maya/" class="">Producción Audiovisual Riviera Maya</a>
+      <a href="/automatizacion-ia-crm/" class="">Automatización con IA y CRM</a>
+      <a href="/nosotros/" class="">Nosotros</a>
+      <a href="/zonas-de-cobertura-riviera-maya/" class="">Cobertura Riviera Maya</a>
+      <a href="/recursos/" class="">Recursos Locales</a>
+      <a href="/contacto/" class="">Contacto y Ubicación</a>
     </nav>
   </header>
-
-  <main>
+  <main id="main-content">
     <section class="service-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Ruta de navegación">
-          <a href="/">Inicio</a>
-          <span aria-hidden="true">/</span>
-          <span>SEO Local y Google Maps en Playa del Carmen</span>
+          <a href="/">Inicio</a> <span aria-hidden="true">/</span> <a href="/servicios/">Servicios</a> <span aria-hidden="true">/</span> <span>SEO Local y Google Maps en Playa del Carmen</span>
         </nav>
-
-        <div class="hero-tag">
-          <span class="hero-tag-dot"></span>
-          <span>GoogleUp · Local Pack &amp; Prominencia en Riviera Maya</span>
-        </div>
-
-        <h1 class="hero-title" style="max-width: 920px;">
-          Posicionamiento SEO Local y Google Maps en Playa del Carmen y Riviera Maya
-        </h1>
-
-        <p class="hero-subtitle" style="max-width: 780px;">
-          Reforzamos la relevancia, distancia y prominencia de tu Perfil de Empresa en Google y tu sitio web para atraer llamadas, rutas y solicitudes orgánicas en Playa del Carmen, Puerto Morelos, Tulum y Cancún.
-        </p>
-
+        <div class="hero-tag"><span class="hero-tag-dot"></span><span>GoogleUp · Local Pack & Prominencia en Riviera Maya</span></div>
+        <h1 class="hero-title" style="max-width: 920px;">Posicionamiento SEO Local y Google Maps en Playa del Carmen y Riviera Maya</h1>
+        <p class="hero-subtitle" style="max-width: 780px;">Reforzamos la relevancia, distancia y prominencia de tu Perfil de Empresa en Google y tu sitio web para atraer llamadas, rutas y solicitudes orgánicas en Playa del Carmen, Puerto Morelos, Tulum y Cancún.</p>
         <div class="hero-ctas">
           <a href="#contacto" class="btn btn-primary">Solicitar Auditoría de Google Maps</a>
-          <a href="https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20mejorar%20mi%20posicionamiento%20en%20Google%20Maps%20en%20Playa%20del%20Carmen." target="_blank" rel="noopener" class="btn btn-secondary-neon">Consultar por WhatsApp (+526626366303)</a>
+          <a href="https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20mejorar%20mi%20posicionamiento%20en%20Google%20Maps%20en%20Playa%20del%20Carmen." target="_blank" rel="noopener" class="btn btn-secondary-neon">Hablar por WhatsApp (+526626366303)</a>
         </div>
       </div>
     </section>
-
     <section class="section">
       <div class="container">
         <div class="section-title-wrapper">
@@ -247,34 +292,15 @@
           <h2 class="section-title">Por qué pierdes llamadas frente a tu competencia local</h2>
           <p class="section-subtitle">Cuando un cliente busca un servicio cerca de él en Google Maps, la mayoría contacta a uno de los primeros tres resultados.</p>
         </div>
-
         <div class="service-cards-grid">
-          <article class="service-card">
-            <div>
-              <span class="service-card-tag" style="color: var(--brand-red);">El Problema</span>
-              <h3 class="service-card-title">Fichas incompletas y señales NAP dispersas</h3>
-              <p class="service-card-desc">Teléfonos distintos en redes y web, categorías mal elegidas, cero enlaces locales hacia páginas de servicio y reseñas sin gestionar hacen que Google prefiera mostrar a tus competidores.</p>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <div>
-              <span class="service-card-tag" style="color: var(--brand-green);">Nuestra Solución</span>
-              <h3 class="service-card-title">Estrategia integral Google Business + SEO Técnico</h3>
-              <p class="service-card-desc">Alineamos tu ficha de Google Maps con tu sitio web mediante Schema LocalBusiness/Service, páginas dedicadas por servicio, consistencia NAP y automatización para captar reseñas reales.</p>
-            </div>
-          </article>
+          <article class="service-card"><div><span class="service-card-tag" style="color: var(--brand-red);">El Problema</span><h3 class="service-card-title">Fichas incompletas y señales NAP dispersas</h3><p class="service-card-desc">Teléfonos distintos en redes y web, categorías mal elegidas, cero enlaces locales hacia páginas de servicio y reseñas sin gestionar hacen que Google prefiera mostrar a tus competidores.</p></div></article>
+          <article class="service-card"><div><span class="service-card-tag" style="color: var(--brand-green);">Nuestra Solución</span><h3 class="service-card-title">Estrategia integral Google Business + SEO Técnico</h3><p class="service-card-desc">Alineamos tu ficha de Google Maps con tu sitio web mediante Schema LocalBusiness/Service, páginas dedicadas por servicio, consistencia NAP y automatización para captar reseñas reales.</p></div></article>
         </div>
       </div>
     </section>
-
     <section class="section" style="background-color: hsl(222, 47%, 3%); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
       <div class="container">
-        <div class="section-title-wrapper">
-          <span class="section-badge">Plan GoogleUp</span>
-          <h2 class="section-title">Entregables del servicio de SEO Local</h2>
-        </div>
-
+        <div class="section-title-wrapper"><span class="section-badge">Plan GoogleUp</span><h2 class="section-title">Entregables del servicio de SEO Local</h2></div>
         <ul class="deliverables-list">
           <li><strong>Auditoría de Perfil de Empresa (GBP):</strong> categorías primarias/secundarias, servicios, atributos y horarios reales.</li>
           <li><strong>Consistencia NAP total:</strong> homologación de Nombre, Dirección, Teléfono, correo y enlace oficial de Google Maps.</li>
@@ -285,14 +311,9 @@
         </ul>
       </div>
     </section>
-
     <section class="section">
       <div class="container">
-        <div class="section-title-wrapper">
-          <span class="section-badge">Preguntas Frecuentes</span>
-          <h2 class="section-title">Dudas sobre SEO Local y Google Maps</h2>
-        </div>
-
+        <div class="section-title-wrapper"><span class="section-badge">Preguntas Frecuentes</span><h2 class="section-title">Dudas sobre SEO Local y Google Maps</h2></div>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>¿Por qué mi negocio no aparece en el Top 3 de Google Maps en Playa del Carmen?</summary>
@@ -313,24 +334,22 @@
         </div>
       </div>
     </section>
-
     <section class="section" style="background-color: hsl(222, 47%, 3%); border-top: 1px solid rgba(255,255,255,0.05);">
       <div class="container">
         <div class="section-title-wrapper">
           <span class="section-badge">Ecosistema Completo</span>
-          <h2 class="section-title">Potencia tu posicionamiento local</h2>
+          <h2 class="section-title">Servicios complementarios en Riviera Maya</h2>
+          <p class="section-subtitle">Explora el <a href="/servicios/" style="color: #60a5fa; text-decoration: underline;">catálogo completo de servicios</a> o nuestra <a href="/zonas-de-cobertura-riviera-maya/" style="color: #60a5fa; text-decoration: underline;">cobertura por ciudad</a>.</p>
         </div>
-
         <div class="related-services-grid cols-3">
           <article class="service-card">
             <div>
-              <span class="service-card-tag">Web &amp; CRO</span>
+              <span class="service-card-tag">Web & CRO</span>
               <h3 class="service-card-title">Diseño Web en Playa del Carmen</h3>
               <p class="service-card-desc">Aterriza el tráfico de Google Maps en un sitio rápido que convierte visitas en clientes.</p>
             </div>
             <a href="/diseno-web-playa-del-carmen/" class="service-card-link">Explorar Diseño Web &rarr;</a>
           </article>
-
           <article class="service-card">
             <div>
               <span class="service-card-tag">Contenido</span>
@@ -339,45 +358,42 @@
             </div>
             <a href="/produccion-audiovisual-riviera-maya/" class="service-card-link">Explorar Audiovisual &rarr;</a>
           </article>
-
           <article class="service-card">
             <div>
               <span class="service-card-tag">Automatización</span>
               <h3 class="service-card-title">Automatización con IA y CRM</h3>
               <p class="service-card-desc">Atiende al instante cada mensaje o llamada generada desde Google Maps las 24 horas.</p>
             </div>
-            <a href="/automatizacion-ia-crm/" class="service-card-link">Explorar IA &amp; CRM &rarr;</a>
+            <a href="/automatizacion-ia-crm/" class="service-card-link">Explorar IA & CRM &rarr;</a>
           </article>
         </div>
       </div>
     </section>
-
     <section class="section" id="contacto">
       <div class="container">
         <div class="section-title-wrapper">
-          <span class="section-badge">Auditoría SEO Local</span>
+          <span class="section-badge">Contacto Local</span>
           <h2 class="section-title">Evaluemos tu posición actual en Google Maps</h2>
-          <p class="section-subtitle">Cobertura en Playa del Carmen, Puerto Morelos, Tulum, Cancún y Riviera Maya.</p>
+          <p class="section-subtitle">Atendemos en Playa del Carmen, Puerto Morelos, Tulum, Cancún y toda la Riviera Maya.</p>
         </div>
-
         <div class="contact-grid">
           <div class="contact-card">
             <h3 class="service-card-title" style="margin-top: 0;">NegocioUp · Playa del Carmen</h3>
             <ul class="nap-detail-list">
-              <li><strong>Nombre comercial:</strong> NegocioUp</li>
+              <li><strong>Nombre comercial:</strong> NegocioUp (Enlace Creativo, S.A. de C.V.)</li>
               <li><strong>Ubicación:</strong> Playa del Carmen, Quintana Roo, México</li>
-              <li><strong>Teléfono / WhatsApp:</strong> <a href="tel:+526626366303">+526626366303</a></li>
+              <li><strong>Área de servicio:</strong> Playa del Carmen, Puerto Morelos, Tulum, Cancún y Riviera Maya, Quintana Roo</li>
+              <li><strong>Teléfono / WhatsApp:</strong> <a href="tel:+526626366303">+526626366303</a> · <a href="https://wa.me/526626366303" target="_blank" rel="noopener">WhatsApp directo</a></li>
               <li><strong>Correo:</strong> <a href="mailto:info@negocioup.com.mx">info@negocioup.com.mx</a></li>
               <li><strong>Horario:</strong> Lunes a Viernes 9:00 - 18:00 · Sábado 9:00 - 14:00</li>
             </ul>
             <div class="map-embed-wrapper">
-              <iframe title="Mapa de NegocioUp en Playa del Carmen" src="https://maps.google.com/maps?q=NegocioUp+Playa+del+Carmen+Quintana+Roo&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <iframe title="Ubicación de NegocioUp en Playa del Carmen, Quintana Roo" src="https://maps.google.com/maps?q=NegocioUp+Playa+del+Carmen+Quintana+Roo&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
-            <a href="https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7" target="_blank" rel="noopener" class="btn btn-secondary-neon" style="width: fit-content;">Ver en Google Maps</a>
+            <a href="https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7" target="_blank" rel="noopener" class="btn btn-secondary-neon" style="width: fit-content;">Abrir Perfil Oficial en Google Maps</a>
           </div>
-
           <div class="contact-card">
-            <h3 class="service-card-title" style="margin-top: 0;">Solicita tu Auditoría SEO Local</h3>
+            <h3 class="service-card-title" style="margin-top: 0;">Envíanos tu Solicitud</h3>
             <form id="contact_form" data-source="Landing SEO Local Playa del Carmen" novalidate>
               <div class="hp-field" aria-hidden="true">
                 <label for="contact_company_fax">Fax</label>
@@ -386,7 +402,7 @@
               <input type="hidden" name="service" value="SEO Local y Google Maps en Playa del Carmen">
               <div class="form-group" style="margin-bottom: 0.9rem;">
                 <label for="contact_name" class="form-label">Nombre completo o empresa</label>
-                <input type="text" id="contact_name" name="name" class="form-input" placeholder="Ej. Dental Care Riviera" required>
+                <input type="text" id="contact_name" name="name" class="form-input" placeholder="Ej. Carlos Pérez — Empresa Local" required>
               </div>
               <div class="form-group" style="margin-bottom: 0.9rem;">
                 <label for="contact_email" class="form-label">Correo electrónico</label>
@@ -397,10 +413,14 @@
                 <input type="tel" id="contact_phone" name="phone" class="form-input" placeholder="+52 984 000 0000">
               </div>
               <div class="form-group" style="margin-bottom: 1rem;">
-                <label for="contact_message" class="form-label">Nombre de tu perfil en Google Maps o ciudad</label>
-                <textarea id="contact_message" name="message" rows="3" class="form-input" placeholder="Ciudad, giro comercial y enlace actual de tu ficha o sitio web..."></textarea>
+                <label for="contact_message" class="form-label">Detalles del proyecto</label>
+                <textarea id="contact_message" name="message" rows="3" class="form-input" placeholder="Ciudad en la Riviera Maya, objetivo y sitio web actual..."></textarea>
               </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;" id="contact_submit_btn">Solicitar Auditoría SEO Local</button>
+              <label class="consent-checkbox">
+                <input type="checkbox" name="privacy_consent" required>
+                <span>He leído y acepto el <a href="/aviso-de-privacidad/" target="_blank" rel="noopener">Aviso de Privacidad</a>.</span>
+              </label>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" id="contact_submit_btn">Enviar Solicitud</button>
               <div id="contact_form_status" class="contact-form-status" role="status" aria-live="polite"></div>
             </form>
           </div>
@@ -408,7 +428,6 @@
       </div>
     </section>
   </main>
-
   <footer>
     <div class="container">
       <div class="footer-nap-grid">
@@ -422,12 +441,13 @@
               <text x="50" y="26" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="18">NegocioUp</text>
             </svg>
           </div>
-          <p style="line-height: 1.55;">Diseño web, SEO local, producción audiovisual y automatización con IA en Playa del Carmen y la Riviera Maya.</p>
+          <p style="line-height: 1.55;">Agencia de Marketing Digital, Diseño Web, SEO Local en Google Maps, Producción Audiovisual y Automatización con IA y CRM en Playa del Carmen y la Riviera Maya.</p>
           <p style="font-size: 0.8rem;">Razón social: Enlace Creativo, S.A. de C.V.</p>
         </div>
         <div class="footer-col">
-          <h4 class="footer-col-title">Servicios</h4>
+          <p class="footer-col-title">Servicios</p>
           <ul class="footer-nap-list">
+            <li><a href="/servicios/">Catálogo de Servicios</a></li>
             <li><a href="/diseno-web-playa-del-carmen/">Diseño Web Playa del Carmen</a></li>
             <li><a href="/seo-local-playa-del-carmen/">SEO Local &amp; Google Maps</a></li>
             <li><a href="/produccion-audiovisual-riviera-maya/">Producción Audiovisual Riviera Maya</a></li>
@@ -435,21 +455,25 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4 class="footer-col-title">Contacto (NAP)</h4>
+          <p class="footer-col-title">Empresa y Legales</p>
+          <ul class="footer-nap-list">
+            <li><a href="/nosotros/">Sobre NegocioUp</a></li>
+            <li><a href="/zonas-de-cobertura-riviera-maya/">Zonas de Cobertura</a></li>
+            <li><a href="/recursos/">Recursos Local Pack</a></li>
+            <li><a href="/aviso-de-privacidad/">Aviso de Privacidad</a></li>
+            <li><a href="/politica-de-cookies/">Política de Cookies</a></li>
+            <li><a href="/terminos-y-condiciones/">Términos y Condiciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contacto (NAP) y Horarios</p>
           <ul class="footer-nap-list">
             <li><strong>NegocioUp</strong></li>
             <li>Playa del Carmen, Quintana Roo, México</li>
             <li>Tel: <a href="tel:+526626366303">+526626366303</a></li>
             <li>Email: <a href="mailto:info@negocioup.com.mx">info@negocioup.com.mx</a></li>
+            <li>Lun-Vie 9:00-18:00 · Sáb 9:00-14:00</li>
             <li><a href="https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7" target="_blank" rel="noopener">Ver ubicación en Google Maps</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4 class="footer-col-title">Horarios y Cobertura</h4>
-          <ul class="footer-nap-list">
-            <li>Lunes a Viernes: 9:00 - 18:00</li>
-            <li>Sábado: 9:00 - 14:00</li>
-            <li>Playa del Carmen, Puerto Morelos, Tulum, Cancún y Riviera Maya</li>
             <li><a href="https://www.facebook.com/negocioup.com.mx" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/negocioup.com.mx" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>
@@ -457,21 +481,20 @@
       <div class="footer-bottom">
         <p class="footer-copy">&copy; 2026 NegocioUp · Enlace Creativo, S.A. de C.V. Todos los derechos reservados.</p>
         <ul class="footer-links">
-          <li><a href="/">Inicio</a></li>
           <li><a href="/portal.html">Acceso Clientes</a></li>
-          <li><a href="https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+          <li><button type="button" class="btn-link-footer" data-open-cookie-settings>Configurar cookies</button></li>
         </ul>
       </div>
     </div>
   </footer>
 
   <div class="whatsapp-float-container" id="whatsapp_float">
-    <div class="whatsapp-tooltip" id="whatsapp_tooltip">¿Subimos tu perfil en Maps?</div>
-    <a href="https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20una%20auditor%C3%ADa%20de%20SEO%20Local%20y%20Google%20Maps." target="_blank" rel="noopener" class="whatsapp-btn" id="whatsapp_btn" aria-label="Chatear por WhatsApp con NegocioUp">
+    <div class="whatsapp-tooltip" id="whatsapp_tooltip">¿Hablamos por WhatsApp?</div>
+    <a href="https://wa.me/526626366303?text=Hola%20NegocioUp%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios%20en%20Playa%20del%20Carmen%20y%20Riviera%20Maya." target="_blank" rel="noopener" class="whatsapp-btn" id="whatsapp_btn" aria-label="Chatear por WhatsApp con NegocioUp">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.45 5.48-.003 9.93-4.453 9.933-9.932.002-2.654-1.03-5.15-2.906-7.03C16.425 1.762 13.93 1.72 12.012 1.72 6.529 1.72 2.08 6.168 2.077 11.646c-.001 1.562.415 3.09 1.202 4.47l-.988 3.618 3.756-.98z M15.848 13.064c-.328-.164-1.94-.958-2.24-1.07-.3-.109-.519-.164-.737.164-.219.329-.848 1.069-1.039 1.288-.19.22-.38.247-.708.083-.328-.164-1.385-.511-2.637-1.63-1.026-.917-1.718-2.05-1.919-2.395-.2-.344-.021-.53.143-.693.148-.147.328-.383.493-.575.164-.19.219-.329.328-.548.11-.219.055-.411-.027-.575-.082-.164-.737-1.777-1.011-2.434-.267-.641-.56-.554-.768-.565-.2-.01-.428-.012-.656-.012s-.6.085-.914.428c-.314.344-1.202 1.178-1.202 2.87 0 1.693 1.23 3.328 1.402 3.55.172.22 2.418 3.7 5.857 5.187.818.354 1.457.565 1.957.724.823.261 1.57.224 2.161.137.66-.098 1.94-.794 2.215-1.562.274-.768.274-1.426.192-1.562-.083-.137-.3-.22-.628-.384z"/></svg>
     </a>
   </div>
-
-  <script src="/scripts/main.js?v=1.2" defer></script>
+  <script src="/scripts/main.min.js?v=2.0" defer></script>
 </body>
 </html>

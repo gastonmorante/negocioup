@@ -7,6 +7,7 @@ Disallow: /assets/reports/
 Disallow: /data/
 Disallow: /api/
 Disallow: /activo-inmobiliario/
+Disallow: /portal.html
 
 # Mapa del sitio oficial
 Sitemap: https://www.negocioup.com.mx/sitemap.xml
