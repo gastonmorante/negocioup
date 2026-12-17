@@ -1,7 +1,7 @@
 /*
 ========================================================================
    NEGOCIOUP V12.0 - CORE JAVASCRIPT
-   Features: MXN ROAS Calculator, Consent Mode v2 Manager, GA4/GTM Events,
+   Features: Consent Mode v2 Manager, GA4/GTM Events,
              IntersectionObserver Reveal, Accessible Nav & PHP Form API
 ========================================================================
 */
@@ -14,14 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // --- Formatting & Normalization Helpers ---
-  const formatMXN = (val) => {
-    return new Intl.NumberFormat('es-MX', {
-      style: 'currency',
-      currency: 'MXN',
-      maximumFractionDigits: 0
-    }).format(val);
-  };
-
   const normalizePhoneE164 = (raw) => {
     const digits = String(raw || '').replace(/\D/g, '');
     if (!digits) return '';
@@ -234,131 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- ROAS Calculator Core Engine (MXN) ---
-  const spendRange = document.getElementById('spend_range');
-  const cpcRange = document.getElementById('cpc_range');
-  const crRange = document.getElementById('cr_range');
-  const aovRange = document.getElementById('aov_range');
-
-  const spendVal = document.getElementById('spend_val');
-  const cpcVal = document.getElementById('cpc_val');
-  const crVal = document.getElementById('cr_val');
-  const aovVal = document.getElementById('aov_val');
-
-  const calcLostRev = document.getElementById('calc_lost_rev');
-  const calcCurrentRoas = document.getElementById('calc_current_roas');
-  const calcOptimizedRoas = document.getElementById('calc_optimized_roas');
-
-  const animateValue = (element, start, end, duration, formatter) => {
-    if (element.dataset.animId) {
-      cancelAnimationFrame(parseInt(element.dataset.animId, 10));
-    }
-    const startTime = performance.now();
-    const step = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const current = start + progress * (end - start);
-      element.textContent = formatter ? formatter(current) : String(current);
-      if (progress < 1) {
-        element.dataset.animId = String(requestAnimationFrame(step));
-      } else {
-        delete element.dataset.animId;
-      }
-    };
-    element.dataset.animId = String(requestAnimationFrame(step));
-  };
-
-  const updateMetricWithAnimation = (element, newValue, duration, formatter) => {
-    const startValue = parseFloat(element.dataset.value || '0');
-    element.dataset.value = String(newValue);
-    animateValue(element, startValue, newValue, duration, formatter);
-  };
-
-  const calculateMetrics = () => {
-    if (!spendRange || !cpcRange || !crRange || !aovRange) return null;
-    const spend = parseFloat(spendRange.value);
-    const cpc = parseFloat(cpcRange.value);
-    const cr = parseFloat(crRange.value) / 100;
-    const aov = parseFloat(aovRange.value);
-
-    const currentClicks = cpc > 0 ? spend / cpc : 0;
-    const currentConversions = currentClicks * cr;
-    const currentRevenue = currentConversions * aov;
-    const currentRoas = spend > 0 ? currentRevenue / spend : 0;
-
-    const optimizedClicks = currentClicks * 1.25;
-    const optimizedCr = cr * 1.4;
-    const optimizedConversions = optimizedClicks * optimizedCr;
-    const optimizedRevenue = optimizedConversions * aov;
-    const optimizedRoas = spend > 0 ? optimizedRevenue / spend : 0;
-
-    const revenueLeak = Math.max(0, optimizedRevenue - currentRevenue);
-
-    if (spendVal) spendVal.textContent = formatMXN(spend);
-    if (cpcVal) cpcVal.textContent = formatMXN(cpc);
-    if (crVal) crVal.textContent = `${(cr * 100).toFixed(1)}%`;
-    if (aovVal) aovVal.textContent = formatMXN(aov);
-
-    if (calcLostRev) updateMetricWithAnimation(calcLostRev, revenueLeak, 150, formatMXN);
-    if (calcCurrentRoas) {
-      updateMetricWithAnimation(calcCurrentRoas, currentRoas, 150, (val) => `${val.toFixed(2)}x`);
-      if (currentRoas < 2.0) {
-        calcCurrentRoas.style.color = '#EA4335';
-      } else if (currentRoas < 3.5) {
-        calcCurrentRoas.style.color = '#FBBC05';
-      } else {
-        calcCurrentRoas.style.color = '#34A853';
-      }
-    }
-    if (calcOptimizedRoas) {
-      updateMetricWithAnimation(calcOptimizedRoas, optimizedRoas, 150, (val) => `${val.toFixed(2)}x`);
-    }
-
-    return {
-      spend,
-      cpc,
-      cr: cr * 100,
-      aov,
-      currentRevenue,
-      currentRoas,
-      optimizedRevenue,
-      optimizedRoas,
-      revenueLeak
-    };
-  };
-
-  let debounceTimeout;
-  const triggerCalculatorGTM = (metrics) => {
-    if (!metrics) return;
-    clearTimeout(debounceTimeout);
-    debounceTimeout = setTimeout(() => {
-      pushEvent({
-        event: 'roas_calculator_used',
-        currency: 'MXN',
-        calculator: {
-          monthly_spend: metrics.spend,
-          cpc: metrics.cpc,
-          conversion_rate: metrics.cr,
-          aov: metrics.aov,
-          calculated_current_roas: parseFloat(metrics.currentRoas.toFixed(2)),
-          calculated_optimized_roas: parseFloat(metrics.optimizedRoas.toFixed(2)),
-          revenue_leak: parseFloat(metrics.revenueLeak.toFixed(0))
-        }
-      });
-    }, 1500);
-  };
-
-  if (spendRange && cpcRange && crRange && aovRange) {
-    const handleSliderInput = () => {
-      const metrics = calculateMetrics();
-      triggerCalculatorGTM(metrics);
-    };
-    spendRange.addEventListener('input', handleSliderInput);
-    cpcRange.addEventListener('input', handleSliderInput);
-    crRange.addEventListener('input', handleSliderInput);
-    aovRange.addEventListener('input', handleSliderInput);
-    calculateMetrics();
-  }
-
   // --- Server-side Email Endpoint Helper (/api/contact.php) ---
   const sendLeadToServer = async (payload) => {
     try {
@@ -372,161 +239,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return { ok: false };
     }
   };
-
-  const sendLeadToGHL = async (name, email, website, metrics) => {
-    const detailsText = metrics
-      ? `Inversión mensual: $${metrics.spend} MXN, ROAS actual: ${metrics.currentRoas.toFixed(2)}x, ROAS optimizado: ${metrics.optimizedRoas.toFixed(2)}x, fuga estimada: $${metrics.revenueLeak.toFixed(0)} MXN/mes`
-      : 'Auditoría GoogleUp';
-
-    sendLeadToServer({
-      name,
-      email,
-      website,
-      service: 'Auditoría Digital GoogleUp',
-      source: 'Calculadora ROAS Home',
-      message: detailsText
-    });
-
-    try {
-      await fetch('https://services.leadconnectorhq.com/hooks/jeSO31fWdNwIyIqcEe8i/webhook-trigger/15fc0b4c-7cf1-4052-8f09-9efe010a71e0', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          source: 'Landing Page ROAS Calculator',
-          action: 'Lead Form Submission',
-          company_name: name,
-          website,
-          user_email: email,
-          timestamp: new Date().toISOString(),
-          details: detailsText
-        })
-      });
-    } catch (err) {
-      // Silenced in production so UX remains uninterrupted
-    }
-  };
-
-  // --- Home Audit Lead Form ---
-  const leadForm = document.getElementById('lead_form');
-  const leadSubmitBtn = document.getElementById('lead_submit_btn');
-  const leadFormStatus = document.getElementById('lead_form_status');
-  const aiProgressContainer = document.getElementById('ai_progress_container');
-  const aiProgressFill = document.getElementById('ai_progress_fill');
-  const aiProgressText = document.getElementById('ai_progress_text');
-  const successModal = document.getElementById('success_modal');
-  const modalCloseBtn = document.getElementById('modal_close_btn');
-
-  if (leadForm && leadSubmitBtn) {
-    leadForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const nameInput = document.getElementById('user_name');
-      const emailInput = document.getElementById('user_email');
-      const websiteInput = document.getElementById('user_website');
-      const privacyInput = leadForm.querySelector('input[name="privacy_consent"]');
-
-      const showLeadError = (msg) => {
-        if (leadFormStatus) {
-          leadFormStatus.textContent = msg;
-          leadFormStatus.classList.add('visible');
-        }
-      };
-
-      if (leadFormStatus) {
-        leadFormStatus.textContent = '';
-        leadFormStatus.classList.remove('visible');
-      }
-
-      const nameVal = nameInput ? nameInput.value.trim() : '';
-      const emailVal = emailInput ? emailInput.value.trim() : '';
-      const websiteVal = websiteInput ? websiteInput.value.trim() : '';
-
-      if (!nameVal || !emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) || !websiteVal) {
-        showLeadError('Completa tu nombre/negocio, un correo válido y tu sitio web o página.');
-        return;
-      }
-
-      if (privacyInput && !privacyInput.checked) {
-        showLeadError('Debes aceptar el Aviso de Privacidad para enviar tu solicitud.');
-        return;
-      }
-
-      leadSubmitBtn.disabled = true;
-      leadSubmitBtn.textContent = 'Procesando...';
-
-      const currentMetrics = calculateMetrics();
-      sendLeadToGHL(nameVal, emailVal, websiteVal, currentMetrics);
-
-      const hashedEmail = await sha256(emailVal);
-      pushEvent({
-        event: 'generate_lead',
-        currency: 'MXN',
-        value: currentMetrics ? Math.round(currentMetrics.revenueLeak) : 0,
-        lead_source: 'calculadora_home',
-        user_data: {
-          sha256_email_address: hashedEmail,
-          user_name: nameVal,
-          user_website: websiteVal,
-          requested_phase: 'GoogleUp'
-        }
-      });
-
-      if (aiProgressContainer && aiProgressFill && aiProgressText && successModal) {
-        leadForm.style.display = 'none';
-        aiProgressContainer.style.display = 'block';
-
-        let progress = 0;
-        const progressInterval = setInterval(() => {
-          progress += 2;
-          aiProgressFill.style.width = `${progress}%`;
-
-          if (progress < 30) {
-            aiProgressText.textContent = 'Analizando señales locales en Google Maps...';
-          } else if (progress < 65) {
-            aiProgressText.textContent = 'Evaluando cimientos web y velocidad móvil...';
-          } else if (progress < 95) {
-            aiProgressText.textContent = 'Preparando diagnóstico y envío seguro...';
-          } else {
-            aiProgressText.textContent = '¡Solicitud registrada!';
-          }
-
-          if (progress >= 100) {
-            clearInterval(progressInterval);
-            sessionStorage.setItem(
-              'latest_audit',
-              JSON.stringify({
-                businessName: nameVal,
-                websiteOrMeta: websiteVal,
-                score: 45,
-                lostLeads: currentMetrics ? Math.round((currentMetrics.spend / currentMetrics.cpc) * 0.25) : 0,
-                lostRevenue: currentMetrics ? Math.round(currentMetrics.revenueLeak) : 0,
-                searches: 2800,
-                hasGoogleMaps: false,
-                hasWebsite: true,
-                realLcp: 2.8,
-                realSsl: true,
-                realSeoScore: 65,
-                realScanned: true
-              })
-            );
-            sessionStorage.setItem('nup_pulse_email', emailVal);
-            sessionStorage.setItem('nup_pulse_session', 'active');
-
-            successModal.classList.add('active');
-            leadForm.reset();
-            leadForm.style.display = 'block';
-            aiProgressContainer.style.display = 'none';
-            leadSubmitBtn.disabled = false;
-            leadSubmitBtn.textContent = 'Iniciar Diagnóstico Gratis';
-          }
-        }, 30);
-      } else {
-        leadForm.reset();
-        leadSubmitBtn.disabled = false;
-        leadSubmitBtn.textContent = 'Iniciar Diagnóstico Gratis';
-      }
-    });
-  }
 
   // --- Direct Contact Form (/api/contact.php) ---
   const contactForm = document.getElementById('contact_form');
@@ -595,18 +307,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       contactSubmitBtn.disabled = false;
       contactSubmitBtn.textContent = originalBtnText;
-    });
-  }
-
-  // --- Success Modal Close ---
-  if (successModal && modalCloseBtn) {
-    const closeModal = () => successModal.classList.remove('active');
-    modalCloseBtn.addEventListener('click', closeModal);
-    successModal.addEventListener('click', (e) => {
-      if (e.target === successModal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && successModal.classList.contains('active')) closeModal();
     });
   }
 
