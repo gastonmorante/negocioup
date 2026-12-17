@@ -1,0 +1,10 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Evitar la indexación de auditorías privadas de clientes y datos internos
+Disallow: /assets/reports/
+Disallow: /data/
+
+# Mapa del sitio oficial
+Sitemap: https://www.negocioup.com.mx/sitemap.xml

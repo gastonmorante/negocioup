@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist: Los 7 Errores que Matan tu Presupuesto en Google Ads</title>
+  <meta name="description" content="Checklist Google Ads: Descubre los 7 errores críticos que agotan tu presupuesto de publicidad y aprende cómo optimizar tus campañas para captar clientes locales.">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Favicon: SVG Data URI representing the brand logo's bar chart -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 40'><rect x='5' y='22' width='6' height='12' rx='1.5' fill='%2334A853'/><rect x='15' y='16' width='6' height='18' rx='1.5' fill='%23FBBC05'/><rect x='25' y='10' width='6' height='24' rx='1.5' fill='%234285F4'/><rect x='35' y='4' width='6' height='30' rx='1.5' fill='%23EA4335'/></svg>">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;800&display=swap');
+    
+    :root {
+      --bg: #ffffff;
+      --bg-card: #f8fafc;
+      --brand-blue: #4285F4;
+      --brand-red: #EA4335;
+      --brand-yellow: #FBBC05;
+      --brand-green: #34A853;
+      --text: #202124;
+      --text-muted: #5f6368;
+      --border: #dadce0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--brand-blue);
+      background: rgba(66, 133, 244, 0.08);
+      border: 1px solid rgba(66, 133, 244, 0.2);
+      padding: 0.35rem 1rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 1rem 0;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--brand-blue);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 24px;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      gap: 0.5rem;
+      box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3);
+      transition: background-color 0.2s;
+    }
+
+    .print-btn:hover {
+      background-color: #1a73e8;
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .checklist-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .checklist-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .checkbox {
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 2px solid var(--brand-blue);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-blue);
+      font-weight: bold;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    .checklist-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .checklist-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0 0 1rem 0;
+      padding-left: 2.5rem;
+    }
+
+    .checklist-action {
+      background: rgba(52, 168, 83, 0.04);
+      border: 1px solid rgba(52, 168, 83, 0.15);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      color: var(--text);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-left: 2.5rem;
+    }
+
+    .checklist-action strong {
+      color: var(--brand-green);
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Print Styles override */
+    @media print {
+      body {
+        background-color: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .print-btn, .badge {
+        display: none;
+      }
+      .checklist-item {
+        background: #fff;
+        border: 1px solid #ccc;
+        color: #000;
+        page-break-inside: avoid;
+      }
+      .checklist-title {
+        color: #000;
+      }
+      .checklist-desc {
+        color: #333;
+      }
+      .checklist-action {
+        background: #f0f0f0;
+        border: 1px solid #ccc;
+        color: #000;
+      }
+      .checklist-action strong {
+        color: #000;
+      }
+    }
+  </style>
+
+  <!-- Google Consent Mode v2 Default Settings (Establecer ANTES de GTM) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    
+    // Comprobar si el usuario ya brindó consentimiento en sesiones anteriores
+    var savedConsent = localStorage.getItem('cookie_consent');
+    if (savedConsent === 'accepted') {
+      gtag('consent', 'default', {
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'analytics_storage': 'granted',
+        'functionality_storage': 'granted',
+        'personalization_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    } else {
+      // Por defecto bloqueado (White-Hat estricto por regulación de Google)
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'functionality_storage': 'granted',
+        'personalization_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    }
+
+    // Inicializar la librería de Google formalmente
+    gtag('js', new Date());
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TFLB2MVL');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFLB2MVL"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <!-- Colored bar graph SVG for NegocioUp -->
+        <svg viewBox="0 0 160 40" width="160" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="22" width="6" height="12" rx="1.5" fill="#34A853"/>
+          <rect x="15" y="16" width="6" height="18" rx="1.5" fill="#FBBC05"/>
+          <rect x="25" y="10" width="6" height="24" rx="1.5" fill="#4285F4"/>
+          <rect x="35" y="4" width="6" height="30" rx="1.5" fill="#EA4335"/>
+          <text x="50" y="26" fill="#202124" font-family="'Outfit', sans-serif" font-weight="800" font-size="18">NegocioUp</text>
+        </svg>
+      </div>
+      <span class="badge">Auditoría de Crecimiento Local</span>
+      <h1>Checklist de Crecimiento Local — Fase 0: Los 7 Errores Críticos en Google Maps y Cimientos Web</h1>
+      <p class="subtitle">Audita técnicamente la presencia local y velocidad de tu negocio para dominar tu zona.</p>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Imprimir o Guardar como PDF
+      </button>
+    </header>
+
+    <main class="checklist-list">
+      <!-- Item 1 -->
+      <article class="checklist-item">
+        <div class="checklist-header">
+          <div class="checkbox">1</div>
+          <h2 class="checklist-title">Perfil de Google Maps no verificado o con información NAP desincronizada</h2>
+        </div>
+        <p class="checklist-desc">La consistencia de Nombre, Dirección y Teléfono (NAP) en la web es la señal de confianza #1 para el algoritmo local de Google. Datos discrepantes dividen tu autoridad y confunden a tus clientes en la zona.</p>
+        <div class="checklist-action">
+          <strong>Acción correctiva:</strong> Verifica tu perfil y unifica de forma exacta tu información de contacto en tu web, redes sociales y directorios locales.
+        </div>
+      </article>
+
+      <!-- Item 2 -->
+      <article class="checklist-item">
+        <div class="checklist-header">
+          <div class="checkbox">2</div>
+          <h2 class="checklist-title">Categorías de negocio incorrectas o secundarias ausentes</h2>
+        </div>
+        <p class="checklist-desc">Elegir una categoría primaria incorrecta en tu Perfil de Empresa de Google puede destruir tu visibilidad en búsquedas locales. Además, ignorar las categorías secundarias limita las intenciones de búsqueda en las que apareces.</p>
+        <div class="checklist-action">
+          <strong>Acción correctiva:</strong> Investiga las categorías de tus competidores líderes y configura tu categoría primaria de manera precisa junto con al menos 3 secundarias próximas.
+        </div>
+      </article>
+
+      <!-- Item 3 -->
+      <article class="checklist-item">
+        <div class="checklist-header">
+          <div class="checkbox">3</div>
+          <h2 class="checklist-title">Ausencia de imágenes geolocalizadas reales cargadas con frecuencia</h2>
+        </div>
+        <p class="checklist-desc">Los perfiles que dependen únicamente de fotos de stock o permanecen estáticos son ignorados por los usuarios y catalogados como inactivos por Google Maps. Las fotos reales capturadas in situ suben el engagement local.</p>
+        <div class="checklist-action">
+          <strong>Acción correctiva:</strong> Sube al menos 3 fotos reales de tus instalaciones o trabajos cada mes, asegurándote de capturarlas con el GPS encendido para incrustar metadatos geográficos.
+        </div>
+      </article>
+
+      <!-- Item 4 -->
+      <article class="checklist-item">
+        <div class="checklist-header">
+          <div class="checkbox">4</div>
+          <h2 class="checklist-title">Tiempo de carga móvil extremadamente lento (LCP > 2.5 segundos)</h2>
+        </div>
+        <p class="checklist-desc">Cuando un usuario móvil hace clic en "Sitio Web" desde Google Maps, espera una carga instantánea. Si tu landing page tarda más de 2.5 segundos, el usuario regresará al mapa a elegir otra opción, desperdiciando tu tráfico local.</p>
+        <div class="checklist-action">
+          <strong>Acción correctiva:</strong> Optimiza imágenes, elimina scripts innecesarios y usa técnicas de compresión y caché de servidor para lograr un LCP menor a 1.5s.
+        </div>
+      </article>
+
+      <!-- Item 5 -->
+      <article class="checklist-item">
+        <div class="checklist-header">
+          <div class="checkbox">5</div>
+          <h2 class="checklist-title">Falta de automatización en la captación y respuesta de reseñas</h2>
+        </div>
+        <p class="checklist-desc">El número de opiniones y la velocidad de respuesta determinan en gran medida tu posición en el Local Pack. Un perfil sin reseñas frescas o con valoraciones negativas sin responder proyecta desinterés comercial.</p>
+        <div class="checklist-action">
+          <strong>Acción correctiva:</strong> Implementa un link corto para solicitar reseñas en 1 clic e integra respuestas con IA en menos de 24 horas para agradecer y fidelizar.
+        </div>
+      </article>
+
+      <!-- Item 6 -->
+      <article class="checklist-item">
+        <div class="checklist-header">
+          <div class="checkbox">6</div>
+          <h2 class="checklist-title">Código de analítica y píxel celular desvinculados (GA4 & GTM)</h2>
+        </div>
+        <p class="checklist-desc">No tener Google Analytics 4 (GA4) ni Google Tag Manager (GTM) en tu sitio te impide medir qué porcentaje de los clics que provienen de Google Maps o de tus campañas de redes sociales están convirtiéndose en llamadas o cotizaciones.</p>
+        <div class="checklist-action">
+          <strong>Acción correctiva:</strong> Configura un contenedor de GTM y enlaza las conversiones celulares (clic a llamar, clic a WhatsApp) directamente con GA4.
+        </div>
+      </article>
+
+      <!-- Item 7 -->
+      <article class="checklist-item">
+        <div class="checkbox-container" style="display: none;"></div>
+        <div class="checklist-header">
+          <div class="checkbox">7</div>
+          <h2 class="checklist-title">Ausencia de llamada a la acción local rápida (WhatsApp en 1 clic)</h2>
+        </div>
+        <p class="checklist-desc">El usuario de SEO local busca soluciones inmediatas. Si tu página obliga a los visitantes a buscar un correo o llenar un formulario de contacto extenso con 6 o más campos, abandonarán el proceso por frustración.</p>
+        <div class="checklist-action">
+          <strong>Acción correctiva:</strong> Coloca un botón flotante de WhatsApp y reduce tus formularios a 3 o 4 campos obligatorios de respuesta rápida.
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 NegocioUp. Todos los derechos reservados. Desarrollado bajo estándares del ecosistema de Google.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portal de Auditorías - NegocioUp Intelligence</title>
+
+  <!-- Favicon: SVG Data URI representing the brand logo's bar chart -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 40'><rect x='5' y='22' width='6' height='12' rx='1.5' fill='%2334A853'/><rect x='15' y='16' width='6' height='18' rx='1.5' fill='%23FBBC05'/><rect x='25' y='10' width='6' height='24' rx='1.5' fill='%234285F4'/><rect x='35' y='4' width='6' height='30' rx='1.5' fill='%23EA4335'/></svg>">
+
+  <!-- Load Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Load Global CSS -->
+  <link rel="stylesheet" href="styles/main.css?v=1.1">
+  
+  <style>
+    /* Inline specific tweaks for portal performance and transitions */
+    .portal-theme header {
+      background: rgba(8, 12, 20, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 4.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .portal-main {
+      position: relative;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      z-index: 1;
+    }
+    .login-container {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+    }
+    .dashboard-container {
+      display: none;
+      width: 100%;
+      max-width: 1100px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+    }
+    .dashboard-container.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .space-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid;
+    }
+  </style>
+
+  <!-- Google Consent Mode v2 Default Settings (Establecer ANTES de GTM) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    
+    // Comprobar si el usuario ya brindó consentimiento en sesiones anteriores
+    var savedConsent = localStorage.getItem('cookie_consent');
+    if (savedConsent === 'accepted') {
+      gtag('consent', 'default', {
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'analytics_storage': 'granted',
+        'functionality_storage': 'granted',
+        'personalization_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    } else {
+      // Por defecto bloqueado (White-Hat estricto por regulación de Google)
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'functionality_storage': 'granted',
+        'personalization_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    }
+
+    // Inicializar la librería de Google formalmente
+    gtag('js', new Date());
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TFLB2MVL');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body class="portal-theme">
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFLB2MVL"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="space-wrapper">
+    <!-- Starfield/Space Background Elements -->
+    <div class="space-bg-canvas"></div>
+    <div class="space-particles"></div>
+
+    <!-- Header -->
+    <header>
+      <div class="header-container">
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+          <a href="index.html" class="logo" id="portal_header_logo" aria-label="NegocioUp Portal">
+            <svg viewBox="0 0 160 40" width="160" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="22" width="6" height="12" rx="1.5" fill="#34A853"/>
+              <rect x="15" y="16" width="6" height="18" rx="1.5" fill="#FBBC05"/>
+              <rect x="25" y="10" width="6" height="24" rx="1.5" fill="#4285F4"/>
+              <rect x="35" y="4" width="6" height="30" rx="1.5" fill="#EA4335"/>
+              <text x="50" y="26" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="800" font-size="18">NegocioUp</text>
+            </svg>
+          </a>
+          <span class="tagline">Más clientes • IA • Automatización</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem; z-index: 10;">
+          <span class="header-badge" style="border-color: rgba(52, 168, 83, 0.3); background: rgba(52, 168, 83, 0.05); color: #34A853;" id="portal_session_badge">
+            Acceso Demostración
+          </span>
+          <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem; display: none;" id="btn_logout">
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="portal-main">
+
+      <!-- 1. LOGIN ACCESO PANEL (Elite Security Glass card) -->
+      <section class="login-container" id="login_panel">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <h1 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Ingreso Auditor Elite
+          </h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.5;">
+            Accede al motor analítico de NegocioUp para auditar cimientos y fugas en Google Maps y Meta Ads.
+          </p>
+          <div style="display: inline-flex; gap: 0.75rem; font-size: 0.8rem; background: rgba(66, 133, 244, 0.08); border: 1px solid rgba(66, 133, 244, 0.2); padding: 0.4rem 1rem; border-radius: 9999px; color: var(--neon-blue); font-weight: 600;">
+            🔑 Credenciales: auditor / Nu2026
+          </div>
+        </div>
+
+        <form class="form-group" style="gap: 1.25rem;" id="login_form" novalidate>
+          <div class="form-group">
+            <label for="username" class="form-label">Usuario Auditor</label>
+            <input type="text" id="username" class="form-input" placeholder="auditor" autocomplete="username" value="auditor">
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" id="password" class="form-input" placeholder="Nu2026" autocomplete="current-password" value="Nu2026">
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="padding: 1rem; font-size: 1rem; border-radius: 12px; margin-top: 0.5rem;" id="btn_submit_login">
+            Ingresar (1-Clic Bypass)
+          </button>
+        </form>
+
+        <div style="font-size: 0.75rem; color: #5f6368; text-align: center; margin-top: 1.75rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.25rem;">
+          💡 Bypass Activado: Al dar clic en "Ingresar" accederás al Dashboard sin requerir validación estricta de credenciales.
+        </div>
+      </section>
+
+      <!-- 2. CLIENT DASHBOARD PORTAL (Hidden initially) -->
+      <section class="dashboard-container" id="dashboard_panel">
+        
+        <!-- Welcome banner with dropdown -->
+        <div class="glass-card glowing-panel" style="margin-bottom: 2rem; border-color: rgba(66, 133, 244, 0.2);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
+            <div>
+              <span class="section-badge" style="margin-bottom: 0.5rem; color: var(--neon-purple); background: rgba(161,66,244,0.05); border-color: rgba(161,66,244,0.15);" id="dash_company_badge">Sistema Operativo de Negocios NegocioUp</span>
+              <h2 class="section-title" style="font-size: 2rem; margin-bottom: 0.25rem; color: #fff;" id="dash_welcome_title">
+                Diagnóstico Técnico Local
+              </h2>
+              <p class="section-subtitle" style="font-size: 0.95rem; color: var(--text-muted);" id="dash_meta_text">
+                GoogleUp: Auditoría de visibilidad en Google Maps y cimientos de analítica celular.
+              </p>
+              <div id="api_warning_note" style="display: none; margin-top: 0.75rem; font-size: 0.8rem; background: rgba(251, 188, 5, 0.08); border: 1px solid rgba(251, 188, 5, 0.2); padding: 0.5rem 1rem; border-radius: 8px; color: #fbbc05; font-weight: 600; align-items: center; gap: 0.5rem; width: fit-content;">
+                ⚠️ Nota de desarrollo: Estas métricas son simuladas debido a: Error API status 429
+              </div>
+            </div>
+
+            <!-- Predefined client views -->
+            <div style="display: flex; flex-direction: column; gap: 0.4rem; min-width: 250px;">
+              <label for="client_selector" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--neon-blue);">Auditoría a visualizar:</label>
+              <select id="client_selector" class="form-input" style="cursor: pointer;">
+                <option value="intake" selected>+ Iniciar Nueva Auditoría Pyme</option>
+                <option value="NUP-DEMO-2026">EcoModa (Diagnóstico Completado)</option>
+                <option value="NUP-PEND-8821">TechFlow (En proceso de carga)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intake Form Screen -->
+        <div class="glass-card glowing-panel" style="margin-bottom: 2rem;" id="intake_panel">
+          <h3 style="margin-bottom: 0.5rem; color: #fff; display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 700;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Ingesta del Negocio Pyme (GoogleUp)
+          </h3>
+          <p style="font-size: 0.9rem; margin-bottom: 2rem; color: var(--text-muted);">
+            Proporciona los datos del cliente. Escanearemos su posicionamiento en Google Maps, velocidad móvil y etiquetas de Meta Ads en segundos.
+          </p>
+
+          <form id="intake_form" style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;" novalidate>
+            <div class="form-group">
+              <label for="intake_url" class="form-label">URL del sitio web del negocio</label>
+              <input type="url" id="intake_url" class="form-input" placeholder="https://minegocio.com" required>
+            </div>
+            <div class="form-group">
+              <label for="intake_meta_id" class="form-label">ID Cuenta Meta Ads / Fanpage</label>
+              <input type="text" id="intake_meta_id" class="form-input" placeholder="1029384756" required>
+            </div>
+            <div class="form-group">
+              <label for="intake_email" class="form-label">Correo electrónico de contacto</label>
+              <input type="email" id="intake_email" class="form-input" placeholder="contacto@minegocio.com" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding: 1rem; font-size: 1rem; border-radius: 12px; margin-top: 1rem;" id="btn_run_audit">
+              Iniciar Auditoría de Negocio
+            </button>
+          </form>
+        </div>
+
+        <!-- Scanning Loader (IA progress simulation) -->
+        <div class="glass-card glowing-panel" style="display: none; text-align: center; padding: 4.5rem 2rem; border-color: rgba(66, 133, 244, 0.25);" id="portal_ai_progress_container">
+          <div style="border: 4px solid rgba(255,255,255,0.05); border-top-color: var(--neon-blue); width: 3.5rem; height: 3.5rem; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 2.25rem auto;"></div>
+          <h4 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; color: #fff;" id="portal_progress_text">
+            IA NegocioUp analizando tu visibilidad en Google Maps...
+          </h4>
+          
+          <div class="multicolor-progress-bar" style="max-width: 500px; margin: 0 auto 1.5rem auto; height: 12px; box-shadow: 0 0 15px rgba(66,133,244,0.15);">
+            <div class="progress-bar-fill" id="portal_progress_fill" style="width: 0%;"></div>
+          </div>
+          
+          <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 400px; margin: 0 auto;" id="portal_progress_subtext">
+            Conectando con Google Maps Local Search API...
+          </p>
+        </div>
+
+        <!-- Results Dashboard Panel -->
+        <div id="results_panel" style="display: none;">
+          
+          <!-- Success Pulse App Integration Banner -->
+          <div class="glass-card" style="margin-bottom: 2rem; padding: 1.25rem 2rem; background: rgba(52, 168, 83, 0.05); border: 1px solid rgba(52, 168, 83, 0.25); box-shadow: 0 0 20px rgba(52, 168, 83, 0.08); display: flex; align-items: center; gap: 1rem; border-radius: 16px;">
+            <span style="font-size: 24px;" aria-hidden="true">🏆</span>
+            <div style="font-weight: 700; color: #fff; font-size: 0.95rem;">
+              Cimientos detectados. Monitorea tu transformación en tiempo real desde nuestra <a href="../appcliente/index.html" style="color: var(--neon-blue); text-decoration: underline; font-weight: 800;">App Pulse</a>.
+            </div>
+          </div>
+          
+          <!-- Stepper state widget -->
+          <div class="glass-card glowing-panel" style="margin-bottom: 2rem; border-color: rgba(52, 168, 83, 0.15);">
+            <h3 style="margin-bottom: 1.25rem; font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; color: #fff; font-family: var(--font-display); font-weight: 700;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              Hoja de Ruta de Crecimiento Pyme
+            </h3>
+            <div class="roadmap-stepper" id="roadmap_stepper_visual">
+              <!-- Dynamically populated steps -->
+            </div>
+          </div>
+
+          <!-- Diagnostic Metrics / Pain points Grid -->
+          <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 2rem;" id="metrics_grid_container">
+            <!-- Renders dynamically: Semáforo de Visibilidad, Google Profile, Meta Ads fugas -->
+          </div>
+
+          <!-- NegocioUp Transition Lead Magnet -->
+          <div class="glass-card glowing-panel-purple" style="margin-bottom: 2rem; text-align: center; padding: 3rem 2rem; background: linear-gradient(135deg, rgba(8,12,20,0.85) 0%, rgba(161,66,244,0.03) 100%);">
+            <span class="section-badge" style="color: var(--neon-purple); background: rgba(161,66,244,0.05); border-color: rgba(161,66,244,0.2); margin-bottom: 0.75rem;">Siguiente Paso: Automatización</span>
+            <h3 style="color: #fff; font-size: 1.5rem; font-family: var(--font-display); font-weight: 850; margin-bottom: 0.75rem;">Tu infraestructura está lista. Siguiente paso sugerido: Automatización NegocioUp+</h3>
+            <p class="section-subtitle" style="font-size: 0.95rem; margin-bottom: 2rem; max-width: 750px; margin-left: auto; margin-right: auto;">
+              Una vez que los clientes te encuentran en Google Maps y Meta Ads, necesitas consolidar cada lead de inmediato. Activa tu Sistema Operativo de Negocios NegocioUp para centralizar todos tus mensajes de WhatsApp, Facebook, Instagram y Google en una sola bandeja de entrada y automatizar citas en 15 segundos.
+            </p>
+            <a href="https://calendly.com/placeholder-demo" target="_blank" class="btn btn-primary" style="background: linear-gradient(135deg, var(--neon-purple) 0%, var(--neon-blue) 100%); border: none; font-size: 1rem; padding: 0.85rem 2rem; box-shadow: 0 4px 15px rgba(161, 66, 244, 0.3);" id="dash_booking_btn">
+              Agendar Consultoría de Resultados de Automatización (15 Min Gratis)
+            </a>
+          </div>
+
+          <!-- Printable PDF Checklist viewer -->
+          <div class="glass-card glowing-panel" style="display: flex; flex-direction: column; min-height: 480px; padding: 0; overflow: hidden; margin-bottom: 2rem;" id="report_viewer_card">
+            <div style="padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.2); flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <h4 style="font-family: var(--font-display); font-weight: 700; margin: 0; color: #fff; font-size: 1rem;">Reporte Técnico Completo (PDF Checklist)</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Chequea la auditoría detallada de 40 puntos para optimizar tu presencia local.</p>
+              </div>
+              <button class="btn btn-secondary" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;" id="btn_print_report">
+                Imprimir Reporte
+              </button>
+              <button class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.8rem; margin-left: 0.5rem;" id="btn_download_pdf">
+                Descargar Reporte PDF
+              </button>
+            </div>
+            <div style="flex-grow: 1; position: relative; width: 100%; height: 500px; background: #090d16;">
+              <iframe src="checklist.html" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" title="Visor de Reporte" id="report_iframe"></iframe>
+            </div>
+          </div>
+
+          <!-- Bottom controls -->
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; z-index: 10;">
+            <a href="https://wa.me/529841134289" target="_blank" class="btn" style="background-color: var(--google-green); color: #fff; font-weight: bold; border: none; padding: 0.85rem 2rem; box-shadow: 0 4px 15px rgba(52,168,83,0.3);" id="whatsapp_support_btn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.45 5.48-.003 9.93-4.453 9.933-9.932.002-2.654-1.03-5.15-2.906-7.03C16.425 1.762 13.93 1.72 12.012 1.72 6.529 1.72 2.08 6.168 2.077 11.646c-.001 1.562.415 3.09 1.202 4.47l-.988 3.618 3.756-.98z M15.848 13.064c-.328-.164-1.94-.958-2.24-1.07-.3-.109-.519-.164-.737.164-.219.329-.848 1.069-1.039 1.288-.19.22-.38.247-.708.083-.328-.164-1.385-.511-2.637-1.63-1.026-.917-1.718-2.05-1.919-2.395-.2-.344-.021-.53.143-.693.148-.147.328-.383.493-.575.164-.19.219-.329.328-.548.11-.219.055-.411-.027-.575-.082-.164-.737-1.777-1.011-2.434-.267-.641-.56-.554-.768-.565-.2-.01-.428-.012-.656-.012s-.6.085-.914.428c-.314.344-1.202 1.178-1.202 2.87 0 1.693 1.23 3.328 1.402 3.55.172.22 2.418 3.7 5.857 5.187.818.354 1.457.565 1.957.724.823.261 1.57.224 2.161.137.66-.098 1.94-.794 2.215-1.562.274-.768.274-1.426.192-1.562-.083-.137-.3-.22-.628-.384z"/>
+              </svg>
+              Resolver dudas del Diagnóstico
+            </a>
+            <button class="btn btn-secondary" style="padding: 0.85rem 2rem;" id="btn_run_another">
+              Ejecutar Nuevo Diagnóstico
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 2rem 0; background: #05080e; font-size: 0.875rem; color: #5f6368; text-align: center; z-index: 1;">
+      <div class="container">
+        <p>&copy; 2026 NegocioUp Intelligence. Operando bajo NegocioUp Pyme-Engine V11.0. Datos cifrados locales.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="scripts/portal.js?v=1.1" defer></script>
+</body>
+</html>
