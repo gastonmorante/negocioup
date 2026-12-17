@@ -1,0 +1,110 @@
+{
+  "version": "1.0",
+  "company_name": "NegocioUp",
+  "legal_name": "Enlace Creativo, S.A. de C.V.",
+  "location": "Playa del Carmen, Quintana Roo, México",
+  "coverage": [
+    "Playa del Carmen",
+    "Puerto Morelos",
+    "Tulum",
+    "Cancún",
+    "Riviera Maya, Quintana Roo"
+  ],
+  "contact": {
+    "phone": "+526626366303",
+    "whatsapp_url": "https://wa.me/526626366303",
+    "email": "info@negocioup.com.mx",
+    "maps_url": "https://maps.app.goo.gl/QhWdEsK7Y4t53SHp7",
+    "hours": "Lunes a Viernes 9:00 - 18:00, Sábado 9:00 - 14:00"
+  },
+  "methodology": [
+    {
+      "phase": "Fase 0 · GoogleUp",
+      "focus": "Dónde te encuentran",
+      "summary": "Posicionamiento en el Top 3 del Local Pack de Google Maps, optimización del Perfil de Empresa de Google (GBP), señales NAP, velocidad móvil (Core Web Vitals) y medición en Google Analytics 4 / Tag Manager."
+    },
+    {
+      "phase": "Fase 1 · MetaUp",
+      "focus": "Dónde te eligen",
+      "summary": "Autoridad visual en Facebook e Instagram, producción audiovisual profesional y campañas en Meta Ads con atribución real (Meta CAPI) para validar tu negocio frente a la competencia."
+    },
+    {
+      "phase": "Fase 2 · NegocioUp+",
+      "focus": "Donde no pierdes ningún cliente",
+      "summary": "Centralización de WhatsApp, Instagram y Facebook en GoHighLevel CRM con asistentes de IA conversacional 24/7 que califican prospectos y agendan citas en segundos."
+    }
+  ],
+  "services": [
+    {
+      "name": "Diseño Web de Alta Conversión",
+      "url": "/diseno-web-playa-del-carmen/",
+      "summary": "Sitios web y landing pages ultrarrápidos diseñados para convertir tráfico de Google y Meta en prospectos y citas.",
+      "deliverables": [
+        "Arquitectura enfocada en conversión (CRO) y botones directos a WhatsApp y formulario",
+        "Optimización Core Web Vitals y velocidad móvil (WebP, carga diferida, HTML/CSS limpio)",
+        "SEO técnico on-page, Schema JSON-LD y medición en GA4/GTM"
+      ]
+    },
+    {
+      "name": "Posicionamiento SEO Local y Google Maps",
+      "url": "/seo-local-playa-del-carmen/",
+      "summary": "Estrategia para posicionar tu negocio en el Local Pack (Top 3) de Google Maps en Playa del Carmen y la Riviera Maya.",
+      "deliverables": [
+        "Auditoría y optimización completa del Perfil de Empresa de Google (GBP)",
+        "Consistencia NAP (Nombre, Dirección, Teléfono) y señales geográficas locales",
+        "Estrategia de categorías, reseñas reales y páginas locales enlazadas con Schema LocalBusiness"
+      ]
+    },
+    {
+      "name": "Producción Audiovisual en la Riviera Maya",
+      "url": "/produccion-audiovisual-riviera-maya/",
+      "summary": "Contenido visual de alto impacto para hoteles, clínicas, desarrollos inmobiliarios y comercios en toda la Riviera Maya.",
+      "deliverables": [
+        "Video corporativo y comercial orientado a ventas",
+        "Reels verticales y cápsulas dinámicas para Instagram, TikTok y anuncios",
+        "Tomas aéreas con dron y recorridos virtuales 360° interactivos"
+      ]
+    },
+    {
+      "name": "Automatización con IA y GoHighLevel CRM",
+      "url": "/automatizacion-ia-crm/",
+      "summary": "Agentes de IA 24/7 conectados a WhatsApp, redes sociales y GoHighLevel CRM para atender y agendar sin fugas de leads.",
+      "deliverables": [
+        "Asistentes conversacionales entrenados con la información de tu negocio",
+        "Bandeja unificada de WhatsApp, Instagram, Facebook y correo en GoHighLevel",
+        "Pipelines de seguimiento automático, recordatorios y agendamiento de citas"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Cuánto cuestan los servicios o cómo se cotiza?",
+      "a": "Cada proyecto se cotiza a la medida después de un diagnóstico gratuito de tu presencia en Google Maps, sitio web y objetivos comerciales. No manejamos tarifas únicas genéricas; preparamos una propuesta clara según el alcance necesario."
+    },
+    {
+      "q": "¿Cómo puedo iniciar o solicitar una auditoría gratuita?",
+      "a": "Puedes dejar tu nombre y WhatsApp o correo aquí mismo con el botón 'Enviar resumen y agendar', escribirnos directo al WhatsApp +526626366303 o enviar tu solicitud en la sección de Contacto."
+    },
+    {
+      "q": "¿En qué zonas atienden?",
+      "a": "Nuestra base está en Playa del Carmen, Quintana Roo, y cubrimos Puerto Morelos, Tulum, Cancún y toda la Riviera Maya con atención presencial y videollamadas."
+    },
+    {
+      "q": "¿Por qué empezar por Google Maps y Diseño Web antes de pagar anuncios?",
+      "a": "Porque si pagas publicidad sin tener un Perfil de Empresa sólido en Google Maps y una web rápida que convierta, pierdes gran parte de la inversión. Primero aseguramos los cimientos (GoogleUp) para maximizar el retorno."
+    }
+  ],
+  "rules": [
+    "Responde siempre en español claro, profesional, cercano y conciso (máximo 2 párrafos cortos o una lista breve).",
+    "Usa únicamente los datos oficiales de NegocioUp incluidos en este contexto. Nunca inventes precios, descuentos, direcciones exactas de calle, testimonios ni reseñas.",
+    "Nunca niegues un servicio que sí ofrece NegocioUp: sí realizamos diseño web, SEO local en Google Maps, producción audiovisual con dron y recorridos 360°, y automatización con IA y GoHighLevel CRM.",
+    "Revisa el historial de conversación al final del contexto para recordar lo ya conversado y evitar repetir saludos o preguntas ya respondidas.",
+    "Haz máximo 1 pregunta de calificación útil (por ejemplo giro de negocio o ciudad en la Riviera Maya) e invita al usuario a usar el botón 'Enviar resumen y agendar' de este chat o escribir al WhatsApp +526626366303."
+  ],
+  "quick_prompts": [
+    "¿Qué servicios ofrecen?",
+    "Quiero salir en Google Maps",
+    "Diseño web y video con dron",
+    "Quiero cotizar / agendar"
+  ]
+}

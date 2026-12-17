@@ -51,9 +51,10 @@ $source = $cleanLine($data['source'] ?? 'Sitio Web NegocioUp', 160);
 $details = mb_substr(trim(str_replace("\0", '', (string)($data['message'] ?? $data['details'] ?? ''))), 0, 2000, 'UTF-8');
 
 $email = filter_var($emailRaw, FILTER_VALIDATE_EMAIL);
-if ($name === '' || $email === false) {
+$phoneDigits = preg_replace('/\D+/', '', $phone);
+if ($name === '' || ($email === false && strlen($phoneDigits) < 10)) {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'message' => 'Por favor ingresa tu nombre y un correo electrónico válido.']);
+    echo json_encode(['ok' => false, 'message' => 'Por favor ingresa tu nombre y un correo electrónico o WhatsApp válido.']);
     exit;
 }
 
@@ -63,7 +64,7 @@ $bccEmail = ($bccEnv !== false && filter_var(trim($bccEnv), FILTER_VALIDATE_EMAI
     ? trim($bccEnv)
     : 'gastonmorante@gmail.com';
 
-$safeReplyTo = str_replace(["\r", "\n"], '', (string)$email);
+$safeReplyTo = $email !== false ? str_replace(["\r", "\n"], '', (string)$email) : '';
 $safeSubject = '=?UTF-8?B?' . base64_encode("[NegocioUp Web] {$service} - {$name}") . '?=';
 
 $bodyLines = [
@@ -72,7 +73,7 @@ $bodyLines = [
     "Origen: {$source}",
     "Servicio de interés: {$service}",
     "Nombre / Empresa: {$name}",
-    "Correo electrónico: {$safeReplyTo}",
+    'Correo electrónico: ' . ($safeReplyTo !== '' ? $safeReplyTo : 'No proporcionado'),
     'Teléfono / WhatsApp: ' . ($phone !== '' ? $phone : 'No proporcionado'),
     'Sitio web / Redes: ' . ($website !== '' ? $website : 'No proporcionado'),
     'Fecha (UTC): ' . gmdate('Y-m-d H:i:s'),
@@ -86,10 +87,12 @@ $headers = [
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'From: NegocioUp Web <no-reply@negocioup.com.mx>',
-    "Reply-To: {$name} <{$safeReplyTo}>",
-    "Bcc: {$bccEmail}",
-    'X-Mailer: NegocioUp-PHP',
 ];
+if ($safeReplyTo !== '') {
+    $headers[] = "Reply-To: {$name} <{$safeReplyTo}>";
+}
+$headers[] = "Bcc: {$bccEmail}";
+$headers[] = 'X-Mailer: NegocioUp-PHP';
 
 $sent = @mail($toEmail, $safeSubject, $body, implode("\r\n", $headers));
 
