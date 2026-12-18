@@ -2,6 +2,10 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 # Block direct access to sensitive dotfiles (.env, .git, .htaccess)
 <FilesMatch "^\.">
   <IfModule mod_authz_core.c>
@@ -15,6 +19,11 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Redirect apex domain (HTTP or HTTPS) directly to canonical https://www.negocioup.com.mx
+  RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+  RewriteCond %{HTTP_HOST} ^negocioup\.com\.mx$ [NC]
+  RewriteRule ^ https://www.negocioup.com.mx%{REQUEST_URI} [R=301,L]
 
   # Force HTTPS safely behind Hostinger CDN / reverse proxies
   RewriteCond %{HTTPS} !=on
